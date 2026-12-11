@@ -186,7 +186,14 @@ The max weight PR of an exercise is the highest effective load over every set ev
 \text{e1RM} = L \times \left(1 + \frac{r}{30}\right)
 ```
 
-L is the effective load and r is the reps. One rep gives L itself. Above 12 reps the estimate becomes unreliable, so those sets are left out of the e1RM chart. The chart plots the best e1RM of each session.
+L is the effective load and r is the reps. One rep gives L itself. The estimate gets less reliable as reps go up, so the rep count decides how it is shown (CALC-1). The chart plots the best e1RM of each session.
+
+- **CALC-1** e1RM by rep count:
+  - 1 to 12 reps: the e1RM is shown normally.
+  - 13 to 20 reps: the e1RM is shown, marked "rough estimate".
+  - 21 reps or more: no e1RM, and the set is left out of the e1RM chart.
+
+  The best e1RM of a session is the highest value from its sets of 1 to 20 reps. If that value comes from a set of 13 to 20 reps, its chart point is marked as a rough estimate with a different marker. *Showing high-rep values, clearly marked, is more useful than hiding them; past 20 reps the formula says little about a single-rep max.*
 
 ### 6.4 Body fat % (US Navy method, centimetres)
 
