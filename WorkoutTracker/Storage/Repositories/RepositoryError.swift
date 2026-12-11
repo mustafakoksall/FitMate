@@ -24,4 +24,6 @@ enum RepositoryError: Error, Equatable {
     case invalidBodyWeight
     /// A routine needs a name.
     case invalidRoutineName
+    /// A session with no exercises is discarded, not finished.
+    case emptySession
 }

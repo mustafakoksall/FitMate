@@ -73,6 +73,28 @@ struct SessionStorageTests {
         #expect(try fresh().finishedSummaries().map(\.id) == [id])
     }
 
+    @Test func emptySessionIsDiscardedNotFinished() throws {
+        // Finishing a session with no exercises is refused; the screen deletes it instead.
+        let id = try sessions.startSession(at: t0)
+        #expect(try #require(try sessions.detail(id: id)).isEmpty)
+        #expect(throws: RepositoryError.emptySession) {
+            try sessions.finish(sessionID: id, at: t0.addingTimeInterval(600))
+        }
+        #expect(try fresh().runningSessionID() == id)
+
+        try sessions.deleteSession(id: id)
+        #expect(try fresh().detail(id: id) == nil)
+        #expect(try fresh().runningSessionID() == nil)
+        #expect(try fresh().finishedSummaries().isEmpty)
+
+        // One exercise, even with no sets yet, is enough to finish.
+        let next = try sessions.startSession(at: t0)
+        try sessions.addEntry(sessionID: next, exerciseID: bench.id)
+        #expect(try #require(try sessions.detail(id: next)).isEmpty == false)
+        try sessions.finish(sessionID: next, at: t0.addingTimeInterval(600))
+        #expect(try fresh().finishedSummaries().map(\.id) == [next])
+    }
+
     @Test func cardioStopwatchAddsToStoredDuration() throws {
         // FR-CA-2: stop, then start again, keeps counting from the stored duration.
         let id = try sessions.startSession(at: t0)

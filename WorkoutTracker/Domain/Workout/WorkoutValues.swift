@@ -48,6 +48,8 @@ nonisolated struct SessionDetail: Identifiable, Equatable, Sendable {
     var entries: [EntryDetail]
 
     var isRunning: Bool { endedAt == nil }
+    /// No exercises: finishing discards it instead of saving it.
+    var isEmpty: Bool { entries.isEmpty }
     var setCount: Int { entries.reduce(0) { $0 + $1.sets.count } }
     var entriesMissingDistance: [EntryDetail] { entries.filter(\.isMissingDistance) }
 }

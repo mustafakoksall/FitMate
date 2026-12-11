@@ -45,6 +45,7 @@ private struct SessionContent: View {
     @State private var isReordering = false
     @State private var isFinishing = false
     @State private var isConfirmingDelete = false
+    @State private var isConfirmingDiscard = false
     @State private var hasReachedTimeLimit = false
     @State private var pendingSet: PendingSet?
     @State private var entryToRemove: EntryDetail?
@@ -129,6 +130,15 @@ private struct SessionContent: View {
             Text("Its exercises and sets are deleted too. This cannot be undone.")
         }
         .confirmationDialog(
+            "Discard empty workout?",
+            isPresented: $isConfirmingDiscard,
+            titleVisibility: .visible
+        ) {
+            Button("Discard workout", role: .destructive) { editor.delete() }
+        } message: {
+            Text("It has no exercises, so there is nothing to save.")
+        }
+        .confirmationDialog(
             "Remove this exercise?",
             isPresented: Binding(get: { entryToRemove != nil }, set: { if !$0 { entryToRemove = nil } }),
             titleVisibility: .visible,
@@ -151,7 +161,7 @@ private struct SessionContent: View {
             let wait = SessionClock.limitDate(forStart: detail.startedAt).timeIntervalSinceNow
             if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
             guard !Task.isCancelled else { return }
-            hasReachedTimeLimit = true
+            if detail.isEmpty { isConfirmingDiscard = true } else { hasReachedTimeLimit = true }
         }
     }
 
@@ -159,7 +169,7 @@ private struct SessionContent: View {
     private var toolbar: some ToolbarContent {
         if detail.isRunning {
             ToolbarItem(placement: .confirmationAction) {
-                Button("Finish") { isFinishing = true }
+                Button("Finish") { finishTapped() }
                     .buttonStyle(.borderedProminent)
             }
         }
@@ -179,6 +189,11 @@ private struct SessionContent: View {
             }
         }
         #endif
+    }
+
+    /// An empty session is discarded rather than saved, after asking.
+    private func finishTapped() {
+        if detail.isEmpty { isConfirmingDiscard = true } else { isFinishing = true }
     }
 
     /// The translated library name when there is one (built-in exercises).

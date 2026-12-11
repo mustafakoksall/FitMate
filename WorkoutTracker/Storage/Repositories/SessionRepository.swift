@@ -49,6 +49,7 @@ protocol SessionRepository {
     /// Edits a finished session's start and end (FR-WL-3).
     func setTimes(sessionID: UUID, start: Date, end: Date, now: Date) throws
     /// Ends a running session, stopping any running cardio stopwatch.
+    /// Throws `emptySession` when it has no exercises: delete it instead.
     func finish(sessionID: UUID, at date: Date) throws
     func deleteSession(id: UUID) throws
     func updateCardio(entryID: UUID, _ values: CardioValues) throws
@@ -255,6 +256,7 @@ final class SwiftDataSessionRepository: SessionRepository {
     func finish(sessionID: UUID, at date: Date) throws {
         let session = try find(Session.self, id: sessionID)
         guard date > session.startedAt else { throw RepositoryError.invalidTimes }
+        guard !(session.entries ?? []).isEmpty else { throw RepositoryError.emptySession }
         for entry in session.entries ?? [] where entry.cardioStartedAt != nil {
             stopStopwatch(entry, at: date)
         }

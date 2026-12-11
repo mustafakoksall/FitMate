@@ -1523,6 +1523,38 @@
         }
       }
     },
+    "Discard empty workout?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard empty workout?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boş antrenman silinsin mi?"
+          }
+        }
+      }
+    },
+    "Discard workout": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard workout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanı at"
+          }
+        }
+      }
+    },
     "Distance": {
       "localizations": {
         "en": {
@@ -2495,6 +2527,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ters Kürek Çekme"
+          }
+        }
+      }
+    },
+    "It has no exercises, so there is nothing to save.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has no exercises, so there is nothing to save."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiç egzersiz yok, kaydedilecek bir şey yok."
           }
         }
       }
@@ -3985,6 +4033,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu egzersiz kayıtlı antrenmanlarda kullanıldığı için türü değiştirilemez."
+          }
+        }
+      }
+    },
+    "This workout has no exercises, so it can't be saved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This workout has no exercises, so it can't be saved."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu antrenmanda egzersiz yok, bu yüzden kaydedilemez."
           }
         }
       }

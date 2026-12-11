@@ -104,6 +104,8 @@ enum WorkoutMessage {
             "Body weight must be more than 0."
         case .invalidRoutineName:
             "Give the routine a name."
+        case .emptySession:
+            "This workout has no exercises, so it can't be saved."
         default:
             "The change could not be saved."
         }
