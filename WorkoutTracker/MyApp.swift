@@ -1,9 +1,22 @@
 import SwiftUI
+import SwiftData
 
 @main struct MyApp: App {
+    /// The on-device database, opened once at launch with the V1 schema and migration plan.
+    private let container: ModelContainer
+
+    init() {
+        do {
+            container = try ModelContainerFactory.make()
+        } catch {
+            fatalError("Could not open the database: \(error)")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(container)
     }
 }
