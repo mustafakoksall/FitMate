@@ -20,6 +20,23 @@ protocol ExerciseRepository {
     func delete(_ exercise: Exercise) throws -> Bool
     func setHidden(_ exercise: Exercise, _ hidden: Bool) throws
     func allMuscles() throws -> [Muscle]
+
+    // Value-based API for screens (Features/ never touches database rows).
+
+    /// Snapshots of every exercise, with `isUsed` filled in (FR-EX-6).
+    func summaries(includeHidden: Bool) throws -> [ExerciseSummary]
+    /// FR-EX-8: the most recently logged exercises, newest first.
+    func recentExerciseIDs(limit: Int) throws -> [UUID]
+    /// Creates a custom exercise from a valid draft (FR-EX-5).
+    @discardableResult
+    func create(_ draft: ExerciseDraft) throws -> UUID
+    /// Edits a custom exercise. Built-in ones cannot be edited, and a used
+    /// one keeps its type so its logged history stays valid (FR-EX-5, FR-EX-6).
+    func update(id: UUID, with draft: ExerciseDraft) throws
+    /// Same rules as `delete(_:)`. Returns true if it was really deleted.
+    @discardableResult
+    func delete(id: UUID) throws -> Bool
+    func setHidden(id: UUID, _ hidden: Bool) throws
 }
 
 final class SwiftDataExerciseRepository: ExerciseRepository {
@@ -84,5 +101,110 @@ final class SwiftDataExerciseRepository: ExerciseRepository {
 
     func allMuscles() throws -> [Muscle] {
         try context.fetch(FetchDescriptor<Muscle>(sortBy: [SortDescriptor(\.regionRaw)]))
+    }
+
+    // MARK: Value-based API
+
+    func summaries(includeHidden: Bool) throws -> [ExerciseSummary] {
+        let usedIDs = Set(try context.fetch(FetchDescriptor<ExerciseEntry>()).compactMap { $0.exercise?.id })
+        return try all(includeHidden: includeHidden).map { exercise in
+            let links = exercise.muscles ?? []
+            func regions(_ role: MuscleRole) -> [MuscleRegion] {
+                links.filter { $0.role == role }.compactMap { $0.muscle?.region }
+                    .sorted { $0.rawValue < $1.rawValue }
+            }
+            return ExerciseSummary(
+                id: exercise.id,
+                name: exercise.name,
+                type: exercise.type,
+                equipment: exercise.equipment,
+                cardioActivity: exercise.cardioActivity,
+                primaryMuscles: regions(.primary),
+                secondaryMuscles: regions(.secondary),
+                isBuiltIn: exercise.isBuiltIn,
+                isHidden: exercise.isHidden,
+                isUsed: usedIDs.contains(exercise.id)
+            )
+        }
+    }
+
+    func recentExerciseIDs(limit: Int) throws -> [UUID] {
+        let logs = try context.fetch(FetchDescriptor<ExerciseEntry>()).compactMap { entry -> (exerciseID: UUID, date: Date)? in
+            guard let exerciseID = entry.exercise?.id, let date = entry.session?.startedAt else { return nil }
+            return (exerciseID, date)
+        }
+        return ExerciseLibrary.recentExerciseIDs(from: logs, limit: limit)
+    }
+
+    @discardableResult
+    func create(_ draft: ExerciseDraft) throws -> UUID {
+        let others = try all(includeHidden: true).map(\.name)
+        guard draft.problems(otherNames: others).isEmpty else { throw RepositoryError.invalidExercise }
+        let clean = draft.normalized
+        let exercise = Exercise(
+            name: clean.name, type: clean.type, equipment: clean.equipment,
+            cardioActivity: clean.cardioActivity
+        )
+        context.insert(exercise)
+        try link(exercise, to: clean)
+        try context.save()
+        return exercise.id
+    }
+
+    func update(id: UUID, with draft: ExerciseDraft) throws {
+        let exercise = try find(id)
+        guard !exercise.isBuiltIn else { throw RepositoryError.builtInExercise }
+        if isUsed(exercise) && draft.type != exercise.type { throw RepositoryError.exerciseInUse }
+        let others = try all(includeHidden: true).filter { $0.id != id }.map(\.name)
+        guard draft.problems(otherNames: others).isEmpty else { throw RepositoryError.invalidExercise }
+        let clean = draft.normalized
+        exercise.name = clean.name
+        exercise.type = clean.type
+        exercise.equipment = clean.equipment
+        exercise.cardioActivity = clean.cardioActivity
+        for old in exercise.muscles ?? [] {
+            context.delete(old)
+        }
+        exercise.muscles = []
+        try link(exercise, to: clean)
+        try context.save()
+    }
+
+    @discardableResult
+    func delete(id: UUID) throws -> Bool {
+        try delete(find(id))
+    }
+
+    func setHidden(id: UUID, _ hidden: Bool) throws {
+        try setHidden(find(id), hidden)
+    }
+
+    private func find(_ id: UUID) throws -> Exercise {
+        var descriptor = FetchDescriptor<Exercise>(predicate: #Predicate { $0.id == id })
+        descriptor.fetchLimit = 1
+        guard let exercise = try context.fetch(descriptor).first else { throw RepositoryError.notFound }
+        return exercise
+    }
+
+    /// Adds the draft's muscle links. Creates a missing Muscle row, so this never fails silently.
+    private func link(_ exercise: Exercise, to draft: ExerciseDraft) throws {
+        guard draft.type.isWeight else { return } // FR-EX-7
+        var byRegion: [MuscleRegion: Muscle] = [:]
+        for muscle in try allMuscles() where byRegion[muscle.region] == nil {
+            byRegion[muscle.region] = muscle
+        }
+        func muscle(_ region: MuscleRegion) -> Muscle {
+            if let existing = byRegion[region] { return existing }
+            let created = Muscle(region: region)
+            context.insert(created)
+            byRegion[region] = created
+            return created
+        }
+        for region in draft.primaryMuscles.sorted(by: { $0.rawValue < $1.rawValue }) {
+            context.insert(ExerciseMuscle(exercise: exercise, muscle: muscle(region), role: .primary))
+        }
+        for region in draft.secondaryMuscles.sorted(by: { $0.rawValue < $1.rawValue }) {
+            context.insert(ExerciseMuscle(exercise: exercise, muscle: muscle(region), role: .secondary))
+        }
     }
 }
