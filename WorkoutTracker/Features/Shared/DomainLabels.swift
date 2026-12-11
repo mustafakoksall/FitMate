@@ -63,3 +63,18 @@ extension MuscleRegion {
         }
     }
 }
+
+extension ExerciseSummary {
+    /// Built-in names are stored in English and translated in Localizable.xcstrings,
+    /// keyed by the English name. Custom names are shown exactly as the user typed them.
+    /// The English name stays searchable, since many gym-goers know it.
+    func localized(bundle: Bundle = .main) -> ExerciseSummary {
+        guard isBuiltIn else { return self }
+        let translated = bundle.localizedString(forKey: name, value: name, table: nil)
+        guard translated != name else { return self }
+        var copy = self
+        copy.alternateNames.append(name)
+        copy.name = translated
+        return copy
+    }
+}

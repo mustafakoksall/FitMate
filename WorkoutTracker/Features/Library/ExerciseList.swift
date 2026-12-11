@@ -80,7 +80,7 @@ struct ExerciseRow: View {
         if !(exercise.type == .cardio && exercise.equipment == .other) {
             parts.append(String(localized: exercise.equipment.label))
         }
-        if let activity = exercise.cardioActivity {
+        if let activity = exercise.cardioActivity, String(localized: activity.label) != exercise.name {
             parts.append(String(localized: activity.label))
         } else if exercise.type == .cardio {
             parts.append(String(localized: ExerciseType.cardio.label))

@@ -1,6 +1,24 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "Ab Wheel Rollout": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ab Wheel Rollout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karın Tekerleği"
+          }
+        }
+      }
+    },
     "Abs": {
       "localizations": {
         "en": {
@@ -113,6 +131,24 @@
         }
       }
     },
+    "Back Extension": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back Extension"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırt Ekstansiyonu"
+          }
+        }
+      }
+    },
     "Band": {
       "localizations": {
         "en": {
@@ -145,6 +181,348 @@
         }
       }
     },
+    "Barbell Bench Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Bench Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Göğüs Presi"
+          }
+        }
+      }
+    },
+    "Barbell Bent Over Row": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Bent Over Row"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Eğilerek Kürek Çekme"
+          }
+        }
+      }
+    },
+    "Barbell Close Grip Bench Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Close Grip Bench Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Dar Tutuş Göğüs Presi"
+          }
+        }
+      }
+    },
+    "Barbell Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Biseps Curl"
+          }
+        }
+      }
+    },
+    "Barbell Deadlift": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Deadlift"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Deadlift"
+          }
+        }
+      }
+    },
+    "Barbell Front Squat": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Front Squat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Ön Squat"
+          }
+        }
+      }
+    },
+    "Barbell Good Morning": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Good Morning"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Good Morning"
+          }
+        }
+      }
+    },
+    "Barbell Hip Thrust": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Hip Thrust"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Hip Thrust"
+          }
+        }
+      }
+    },
+    "Barbell Incline Bench Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Incline Bench Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Eğimli Göğüs Presi"
+          }
+        }
+      }
+    },
+    "Barbell Overhead Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Overhead Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Omuz Presi"
+          }
+        }
+      }
+    },
+    "Barbell Preacher Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Preacher Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Scott Curl"
+          }
+        }
+      }
+    },
+    "Barbell Reverse Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Reverse Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Ters Tutuş Curl"
+          }
+        }
+      }
+    },
+    "Barbell Romanian Deadlift": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Romanian Deadlift"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Romen Deadlift"
+          }
+        }
+      }
+    },
+    "Barbell Shrug": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Shrug"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Omuz Silkme"
+          }
+        }
+      }
+    },
+    "Barbell Skullcrusher": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Skullcrusher"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Skull Crusher"
+          }
+        }
+      }
+    },
+    "Barbell Squat": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Squat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Squat"
+          }
+        }
+      }
+    },
+    "Barbell T-Bar Row": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell T-Bar Row"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T-Bar Kürek Çekme"
+          }
+        }
+      }
+    },
+    "Barbell Upright Row": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barbell Upright Row"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halterle Dik Çekiş"
+          }
+        }
+      }
+    },
+    "Bench Dip": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bench Dip"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehpada Dips"
+          }
+        }
+      }
+    },
     "Biceps": {
       "localizations": {
         "en": {
@@ -157,6 +535,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biseps"
+          }
+        }
+      }
+    },
+    "Bicycle Crunch": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicycle Crunch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisiklet Mekik"
           }
         }
       }
@@ -225,6 +621,204 @@
         }
       }
     },
+    "Cable Bicep Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Bicep Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Biseps Curl"
+          }
+        }
+      }
+    },
+    "Cable Crossover": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Crossover"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Çapraz Göğüs Açma"
+          }
+        }
+      }
+    },
+    "Cable Crunch": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Crunch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Mekik"
+          }
+        }
+      }
+    },
+    "Cable Face Pull": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Face Pull"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Yüze Çekiş"
+          }
+        }
+      }
+    },
+    "Cable Lat Pulldown": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Lat Pulldown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Lat Çekiş"
+          }
+        }
+      }
+    },
+    "Cable Lateral Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Lateral Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Yana Açış"
+          }
+        }
+      }
+    },
+    "Cable Overhead Tricep Extension": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Overhead Tricep Extension"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Baş Üstü Triseps Uzatma"
+          }
+        }
+      }
+    },
+    "Cable Seated Row": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Seated Row"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Oturarak Kürek Çekme"
+          }
+        }
+      }
+    },
+    "Cable Straight Arm Pulldown": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Straight Arm Pulldown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Düz Kol Çekiş"
+          }
+        }
+      }
+    },
+    "Cable Tricep Pushdown": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Tricep Pushdown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Triseps İtiş"
+          }
+        }
+      }
+    },
+    "Cable Woodchopper": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cable Woodchopper"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabloyla Odun Kesme"
+          }
+        }
+      }
+    },
     "Calendar": {
       "localizations": {
         "en": {
@@ -237,6 +831,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Takvim"
+          }
+        }
+      }
+    },
+    "Calf Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calf Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baldır Kaldırma"
           }
         }
       }
@@ -321,6 +933,42 @@
         }
       }
     },
+    "Chest Dip": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chest Dip"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göğüs Dips"
+          }
+        }
+      }
+    },
+    "Chin Up": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chin Up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ters Tutuş Barfiks"
+          }
+        }
+      }
+    },
     "Choose at least one primary muscle.": {
       "localizations": {
         "en": {
@@ -397,6 +1045,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yakında."
+          }
+        }
+      }
+    },
+    "Crunch": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crunch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mekik"
           }
         }
       }
@@ -493,6 +1159,384 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dambıl"
+          }
+        }
+      }
+    },
+    "Dumbbell Arnold Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Arnold Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Arnold Press"
+          }
+        }
+      }
+    },
+    "Dumbbell Bench Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Bench Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Göğüs Presi"
+          }
+        }
+      }
+    },
+    "Dumbbell Bulgarian Split Squat": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Bulgarian Split Squat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Bulgar Split Squat"
+          }
+        }
+      }
+    },
+    "Dumbbell Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Biseps Curl"
+          }
+        }
+      }
+    },
+    "Dumbbell Fly": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Fly"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Göğüs Açma"
+          }
+        }
+      }
+    },
+    "Dumbbell Front Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Front Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Öne Kaldırış"
+          }
+        }
+      }
+    },
+    "Dumbbell Goblet Squat": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Goblet Squat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Goblet Squat"
+          }
+        }
+      }
+    },
+    "Dumbbell Hammer Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Hammer Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Hammer Curl"
+          }
+        }
+      }
+    },
+    "Dumbbell Incline Bench Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Incline Bench Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Eğimli Göğüs Presi"
+          }
+        }
+      }
+    },
+    "Dumbbell Lateral Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Lateral Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Yana Açış"
+          }
+        }
+      }
+    },
+    "Dumbbell Lunge": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Lunge"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Hamle"
+          }
+        }
+      }
+    },
+    "Dumbbell Overhead Tricep Extension": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Overhead Tricep Extension"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Baş Üstü Triseps Uzatma"
+          }
+        }
+      }
+    },
+    "Dumbbell Pullover": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Pullover"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Pullover"
+          }
+        }
+      }
+    },
+    "Dumbbell Rear Delt Fly": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Rear Delt Fly"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Arka Omuz Açma"
+          }
+        }
+      }
+    },
+    "Dumbbell Romanian Deadlift": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Romanian Deadlift"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Romen Deadlift"
+          }
+        }
+      }
+    },
+    "Dumbbell Seated Overhead Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Seated Overhead Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Oturarak Omuz Presi"
+          }
+        }
+      }
+    },
+    "Dumbbell Shrug": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Shrug"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Omuz Silkme"
+          }
+        }
+      }
+    },
+    "Dumbbell Side Bend": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Side Bend"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Yana Eğilme"
+          }
+        }
+      }
+    },
+    "Dumbbell Single Arm Row": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Single Arm Row"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Tek Kol Kürek Çekme"
+          }
+        }
+      }
+    },
+    "Dumbbell Step Up": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Step Up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Basamağa Çıkma"
+          }
+        }
+      }
+    },
+    "Dumbbell Wrist Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dumbbell Wrist Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dambılla Bilek Bükme"
           }
         }
       }
@@ -625,6 +1669,24 @@
         }
       }
     },
+    "Glute Bridge": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glute Bridge"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalça Köprüsü"
+          }
+        }
+      }
+    },
     "Glutes": {
       "localizations": {
         "en": {
@@ -653,6 +1715,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arka bacak"
+          }
+        }
+      }
+    },
+    "Hanging Leg Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hanging Leg Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asılı Bacak Kaldırma"
           }
         }
       }
@@ -721,6 +1801,24 @@
         }
       }
     },
+    "Inverted Row": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverted Row"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ters Kürek Çekme"
+          }
+        }
+      }
+    },
     "Kettlebell": {
       "localizations": {
         "en": {
@@ -733,6 +1831,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kettlebell"
+          }
+        }
+      }
+    },
+    "Kettlebell Swing": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kettlebell Swing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kettlebell Salınımı"
           }
         }
       }
@@ -785,6 +1901,24 @@
         }
       }
     },
+    "Lying Leg Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lying Leg Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yatarak Bacak Kaldırma"
+          }
+        }
+      }
+    },
     "Machine": {
       "localizations": {
         "en": {
@@ -797,6 +1931,222 @@
           "stringUnit": {
             "state": "translated",
             "value": "Makine"
+          }
+        }
+      }
+    },
+    "Machine Chest Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Chest Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Göğüs Presi"
+          }
+        }
+      }
+    },
+    "Machine Hack Squat": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Hack Squat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Hack Squat"
+          }
+        }
+      }
+    },
+    "Machine Hip Abduction": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Hip Abduction"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Bacak Açma"
+          }
+        }
+      }
+    },
+    "Machine Hip Adduction": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Hip Adduction"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Bacak Kapatma"
+          }
+        }
+      }
+    },
+    "Machine Leg Extension": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Leg Extension"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Bacak Uzatma"
+          }
+        }
+      }
+    },
+    "Machine Leg Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Leg Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Bacak Presi"
+          }
+        }
+      }
+    },
+    "Machine Lying Leg Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Lying Leg Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Yatarak Bacak Bükme"
+          }
+        }
+      }
+    },
+    "Machine Pec Fly": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Pec Fly"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Göğüs Açma"
+          }
+        }
+      }
+    },
+    "Machine Seated Calf Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Seated Calf Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Oturarak Baldır Kaldırma"
+          }
+        }
+      }
+    },
+    "Machine Seated Leg Curl": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Seated Leg Curl"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Oturarak Bacak Bükme"
+          }
+        }
+      }
+    },
+    "Machine Shoulder Press": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Shoulder Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Omuz Presi"
+          }
+        }
+      }
+    },
+    "Machine Standing Calf Raise": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Machine Standing Calf Raise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makinede Ayakta Baldır Kaldırma"
           }
         }
       }
@@ -1025,6 +2375,42 @@
         }
       }
     },
+    "Pull Up": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull Up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barfiks"
+          }
+        }
+      }
+    },
+    "Push Up": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push Up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şınav"
+          }
+        }
+      }
+    },
     "Quads": {
       "localizations": {
         "en": {
@@ -1085,6 +2471,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Koşu"
+          }
+        }
+      }
+    },
+    "Russian Twist": {
+      "comment": "Built-in exercise name (Resources/exercises.json)",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Russian Twist"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rus Dönüşü"
           }
         }
       }

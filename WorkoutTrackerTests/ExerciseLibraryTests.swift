@@ -187,4 +187,39 @@ struct ExerciseLibraryTests {
             #expect(table[section.title.key] != nil, "Missing Turkish for \(section.title.key)")
         }
     }
+
+    /// Every built-in exercise in exercises.json has a Turkish name.
+    @Test func everyBuiltInExerciseHasATurkishName() throws {
+        let table = try turkishTable()
+        for exercise in try ExerciseCatalog.load() {
+            let turkish = try #require(table[exercise.name], "No Turkish name for \(exercise.name)")
+            #expect(turkish != exercise.name, "Turkish name for \(exercise.name) is untranslated")
+        }
+    }
+
+    @Test func builtInNamesAreTranslatedAndEnglishStaysSearchable() throws {
+        let path = try #require(Bundle.main.path(forResource: "tr", ofType: "lproj"))
+        let turkish = try #require(Bundle(path: path))
+
+        var pushUp = summary("Push Up", .bodyweight, .bodyweight)
+        pushUp.isBuiltIn = true
+        let shown = pushUp.localized(bundle: turkish)
+        #expect(shown.name == "Şınav")
+        #expect(shown.alternateNames == ["Push Up"])
+
+        // Custom names are shown exactly as typed, even if a translation exists.
+        let custom = summary("Push Up", .bodyweight, .bodyweight).localized(bundle: turkish)
+        #expect(custom.name == "Push Up")
+
+        for search in ["şınav", "push"] {
+            let found = ExerciseLibrary.content([shown], query: ExerciseQuery(searchText: search), recentIDs: []).all
+            #expect(found == [shown], "Searching \(search)")
+        }
+    }
+
+    private func turkishTable() throws -> [String: String] {
+        let path = try #require(Bundle.main.path(forResource: "Localizable", ofType: "strings",
+                                                 inDirectory: nil, forLocalization: "tr"))
+        return try #require(NSDictionary(contentsOfFile: path) as? [String: String])
+    }
 }

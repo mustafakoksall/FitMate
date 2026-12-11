@@ -21,7 +21,7 @@ final class ExerciseStore {
     /// Reads everything again, e.g. when a list appears after a session was logged.
     func reload() {
         do {
-            exercises = try repository.summaries(includeHidden: true)
+            exercises = try repository.summaries(includeHidden: true).map { $0.localized() }
             recentIDs = try repository.recentExerciseIDs(limit: ExerciseLibrary.recentLimit)
         } catch {
             // Reading an on-device store only fails if the database is broken;
@@ -38,9 +38,9 @@ final class ExerciseStore {
         ExerciseLibrary.content(exercises, query: query, recentIDs: recentIDs)
     }
 
-    /// Names of all other exercises, for the duplicate-name check.
+    /// Names of all other exercises, in every language shown, for the duplicate-name check.
     func otherNames(excluding id: UUID?) -> [String] {
-        exercises.filter { $0.id != id }.map(\.name)
+        exercises.filter { $0.id != id }.flatMap { [$0.name] + $0.alternateNames }
     }
 
     @discardableResult

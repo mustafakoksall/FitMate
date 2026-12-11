@@ -7,7 +7,11 @@ import Foundation
 /// A read-only snapshot of one library exercise, as screens show it.
 nonisolated struct ExerciseSummary: Identifiable, Hashable, Sendable {
     var id: UUID
+    /// The name shown, already in the chosen language.
     var name: String
+    /// Other names that search also finds, e.g. the English name of a
+    /// built-in exercise shown in Turkish.
+    var alternateNames: [String] = []
     var type: ExerciseType
     var equipment: Equipment
     var cardioActivity: CardioActivity?
@@ -63,7 +67,10 @@ nonisolated enum ExerciseLibrary {
         if let muscle = query.muscle, !exercise.works(muscle) { return false }
         let search = query.searchText.trimmingCharacters(in: .whitespaces)
         // Ignores case and accents, so "press" finds "Bench Press" and "i" finds "İ".
-        if !search.isEmpty, !exercise.name.localizedStandardContains(search) { return false }
+        if !search.isEmpty,
+           !([exercise.name] + exercise.alternateNames).contains(where: { $0.localizedStandardContains(search) }) {
+            return false
+        }
         return true
     }
 
