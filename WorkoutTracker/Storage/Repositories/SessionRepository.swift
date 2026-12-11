@@ -1,8 +1,11 @@
 import Foundation
 import SwiftData
 
-/// Reads and writes workout sessions, their entries and sets (FR-WL-*).
+/// Reads and writes workout sessions, their entries and sets (FR-WL-*, FR-CA-*).
+/// Every write is saved at once, never only on Finish (NFR-3).
 protocol SessionRepository {
+    // MARK: Row-based API (tests, previews)
+
     /// All sessions, newest first.
     func all() throws -> [Session]
     /// Sessions that started inside `interval`, oldest first (calendar, FR-CL-*).
@@ -21,17 +24,50 @@ protocol SessionRepository {
     func save() throws
     /// Deletes the session with all its entries and sets (FR-WL-9).
     func delete(_ session: Session) throws
+
+    // MARK: Value-based API (screens)
+
+    func detail(id: UUID) throws -> SessionDetail?
+    func runningSessionID() throws -> UUID?
+    /// Finished sessions, newest first.
+    func finishedSummaries() throws -> [SessionSummary]
+    /// Starts a free session (FR-WL-1). Throws if one is already running.
+    func startSession(at date: Date) throws -> UUID
+    /// Starts a session with a copy of the routine's exercises (FR-WL-1, FR-RT-3).
+    func startSession(fromRoutine routineID: UUID, at date: Date) throws -> UUID
+    /// A finished session typed in by hand (FR-WL-3).
+    func logPastSession(start: Date, end: Date, now: Date) throws -> UUID
+    @discardableResult
+    func addEntry(sessionID: UUID, exerciseID: UUID) throws -> UUID
+    func deleteEntry(id: UUID) throws
+    /// Saves `entryIDs` as the session's new entry order (FR-WL-4).
+    func moveEntries(sessionID: UUID, to entryIDs: [UUID]) throws
+    @discardableResult
+    func addSet(entryID: UUID, reps: Int, weightKg: Double) throws -> UUID
+    func updateSet(id: UUID, reps: Int, weightKg: Double) throws
+    func deleteSet(id: UUID) throws
+    /// Edits a finished session's start and end (FR-WL-3).
+    func setTimes(sessionID: UUID, start: Date, end: Date, now: Date) throws
+    /// Ends a running session, stopping any running cardio stopwatch.
+    func finish(sessionID: UUID, at date: Date) throws
+    func deleteSession(id: UUID) throws
+    func updateCardio(entryID: UUID, _ values: CardioValues) throws
+    func startCardioStopwatch(entryID: UUID, at date: Date) throws
+    func stopCardioStopwatch(entryID: UUID, at date: Date) throws
+    /// The sets of the latest earlier session that logged this exercise (NFR-5 hints).
+    func lastSessionSets(exerciseID: UUID, before date: Date) throws -> [SetValues]
+    /// Every set ever logged for this exercise, for PR checks (FR-WL-8).
+    func setRecords(exerciseID: UUID) throws -> [SetRecord]
 }
 
 final class SwiftDataSessionRepository: SessionRepository {
-    static let maxEntriesPerSession = 50
-    static let maxSetsPerSession = 100
-
     private let context: ModelContext
 
     init(context: ModelContext) {
         self.context = context
     }
+
+    // MARK: Row-based API
 
     func all() throws -> [Session] {
         try context.fetch(FetchDescriptor<Session>(sortBy: [SortDescriptor(\.startedAt, order: .reverse)]))
@@ -73,7 +109,7 @@ final class SwiftDataSessionRepository: SessionRepository {
     @discardableResult
     func addEntry(to session: Session, exercise: Exercise) throws -> ExerciseEntry {
         let existing = session.entries ?? []
-        guard existing.count < Self.maxEntriesPerSession else { throw RepositoryError.tooManyEntries }
+        guard existing.count < SessionLimits.maxEntries else { throw RepositoryError.tooManyEntries }
         let nextIndex = (existing.map(\.sortIndex).max() ?? -1) + 1
         let entry = ExerciseEntry(exercise: exercise, sortIndex: nextIndex)
         context.insert(entry)
@@ -84,9 +120,9 @@ final class SwiftDataSessionRepository: SessionRepository {
 
     @discardableResult
     func addSet(to entry: ExerciseEntry, reps: Int, weightKg: Double) throws -> WorkoutSet {
-        guard reps >= 1, weightKg >= 0, weightKg.isFinite else { throw RepositoryError.invalidSet }
+        guard SetInput.isValid(reps: reps, weightKg: weightKg) else { throw RepositoryError.invalidSet }
         let sessionSetCount = (entry.session?.entries ?? []).reduce(0) { $0 + ($1.sets?.count ?? 0) }
-        guard sessionSetCount < Self.maxSetsPerSession else { throw RepositoryError.tooManySets }
+        guard sessionSetCount < SessionLimits.maxSets else { throw RepositoryError.tooManySets }
         let nextIndex = ((entry.sets ?? []).map(\.sortIndex).max() ?? -1) + 1
         let set = WorkoutSet(sortIndex: nextIndex, reps: reps, weightKg: weightKg)
         context.insert(set)
@@ -113,4 +149,238 @@ final class SwiftDataSessionRepository: SessionRepository {
         context.delete(session)
         try context.save()
     }
+
+    // MARK: Value-based API
+
+    func detail(id: UUID) throws -> SessionDetail? {
+        try fetch(id: id).map { Self.detail(of: $0) }
+    }
+
+    func runningSessionID() throws -> UUID? {
+        try runningSession()?.id
+    }
+
+    func finishedSummaries() throws -> [SessionSummary] {
+        let descriptor = FetchDescriptor<Session>(
+            predicate: #Predicate { $0.endedAt != nil },
+            sortBy: [SortDescriptor(\.startedAt, order: .reverse)]
+        )
+        return try context.fetch(descriptor).map { session in
+            let entries = session.entries ?? []
+            return SessionSummary(
+                id: session.id,
+                startedAt: session.startedAt,
+                endedAt: session.endedAt,
+                entryCount: entries.count,
+                setCount: entries.reduce(0) { $0 + ($1.sets?.count ?? 0) }
+            )
+        }
+    }
+
+    func startSession(at date: Date) throws -> UUID {
+        guard try runningSession() == nil else { throw RepositoryError.sessionAlreadyRunning }
+        return try create(startedAt: date, endedAt: nil).id
+    }
+
+    func startSession(fromRoutine routineID: UUID, at date: Date) throws -> UUID {
+        guard try runningSession() == nil else { throw RepositoryError.sessionAlreadyRunning }
+        let routine = try find(Routine.self, id: routineID)
+        let session = Session(startedAt: date)
+        context.insert(session)
+        // Copies, never links, so editing the routine later leaves this session alone (FR-RT-3).
+        for (index, item) in routine.orderedItems.compactMap(\.exercise).prefix(SessionLimits.maxEntries).enumerated() {
+            let entry = ExerciseEntry(exercise: item, sortIndex: index)
+            context.insert(entry)
+            entry.session = session
+        }
+        try context.save()
+        return session.id
+    }
+
+    func logPastSession(start: Date, end: Date, now: Date) throws -> UUID {
+        guard SessionTimes.problem(start: start, end: end, now: now) == nil else { throw RepositoryError.invalidTimes }
+        return try create(startedAt: start, endedAt: end).id
+    }
+
+    @discardableResult
+    func addEntry(sessionID: UUID, exerciseID: UUID) throws -> UUID {
+        let session = try find(Session.self, id: sessionID)
+        let exercise = try find(Exercise.self, id: exerciseID)
+        return try addEntry(to: session, exercise: exercise).id
+    }
+
+    func deleteEntry(id: UUID) throws {
+        try deleteEntry(find(ExerciseEntry.self, id: id))
+    }
+
+    func moveEntries(sessionID: UUID, to entryIDs: [UUID]) throws {
+        let session = try find(Session.self, id: sessionID)
+        let entries = session.entries ?? []
+        // Only a reordering of the same entries is accepted.
+        guard Set(entryIDs) == Set(entries.map(\.id)), entryIDs.count == entries.count else {
+            throw RepositoryError.notFound
+        }
+        let position = Dictionary(uniqueKeysWithValues: entryIDs.enumerated().map { ($1, $0) })
+        for entry in entries {
+            entry.sortIndex = position[entry.id] ?? entry.sortIndex
+        }
+        try context.save()
+    }
+
+    @discardableResult
+    func addSet(entryID: UUID, reps: Int, weightKg: Double) throws -> UUID {
+        try addSet(to: find(ExerciseEntry.self, id: entryID), reps: reps, weightKg: weightKg).id
+    }
+
+    func updateSet(id: UUID, reps: Int, weightKg: Double) throws {
+        guard SetInput.isValid(reps: reps, weightKg: weightKg) else { throw RepositoryError.invalidSet }
+        let set = try find(WorkoutSet.self, id: id)
+        set.reps = reps
+        set.weightKg = weightKg
+        try context.save()
+    }
+
+    func deleteSet(id: UUID) throws {
+        try deleteSet(find(WorkoutSet.self, id: id))
+    }
+
+    func setTimes(sessionID: UUID, start: Date, end: Date, now: Date) throws {
+        guard SessionTimes.problem(start: start, end: end, now: now) == nil else { throw RepositoryError.invalidTimes }
+        let session = try find(Session.self, id: sessionID)
+        session.startedAt = start
+        session.endedAt = end
+        try context.save()
+    }
+
+    func finish(sessionID: UUID, at date: Date) throws {
+        let session = try find(Session.self, id: sessionID)
+        guard date > session.startedAt else { throw RepositoryError.invalidTimes }
+        for entry in session.entries ?? [] where entry.cardioStartedAt != nil {
+            stopStopwatch(entry, at: date)
+        }
+        session.endedAt = date
+        try context.save()
+    }
+
+    func deleteSession(id: UUID) throws {
+        try delete(find(Session.self, id: id))
+    }
+
+    func updateCardio(entryID: UUID, _ values: CardioValues) throws {
+        guard values.problems.isEmpty else { throw RepositoryError.invalidCardio }
+        let entry = try find(ExerciseEntry.self, id: entryID)
+        entry.durationSeconds = values.durationSeconds
+        entry.distanceKm = values.distanceKm
+        entry.paceSecondsPerKm = values.paceSecondsPerKm
+        entry.elevationGainM = values.elevationGainM
+        try context.save()
+    }
+
+    func startCardioStopwatch(entryID: UUID, at date: Date) throws {
+        let entry = try find(ExerciseEntry.self, id: entryID)
+        guard entry.cardioStartedAt == nil else { return }
+        entry.cardioStartedAt = date
+        try context.save()
+    }
+
+    func stopCardioStopwatch(entryID: UUID, at date: Date) throws {
+        let entry = try find(ExerciseEntry.self, id: entryID)
+        guard entry.cardioStartedAt != nil else { return }
+        stopStopwatch(entry, at: date)
+        try context.save()
+    }
+
+    func lastSessionSets(exerciseID: UUID, before date: Date) throws -> [SetValues] {
+        let exercise = try find(Exercise.self, id: exerciseID)
+        let latest = (exercise.entries ?? [])
+            .filter { entry in
+                guard let start = entry.session?.startedAt else { return false }
+                return start < date && !(entry.sets ?? []).isEmpty
+            }
+            .max { ($0.session?.startedAt ?? .distantPast) < ($1.session?.startedAt ?? .distantPast) }
+        return latest?.orderedSets.map { SetValues(reps: $0.reps, weightKg: $0.weightKg) } ?? []
+    }
+
+    func setRecords(exerciseID: UUID) throws -> [SetRecord] {
+        let exercise = try find(Exercise.self, id: exerciseID)
+        return (exercise.entries ?? []).flatMap { entry -> [SetRecord] in
+            guard let start = entry.session?.startedAt else { return [] }
+            return (entry.sets ?? []).map { set in
+                SetRecord(
+                    id: set.id,
+                    sessionStart: start,
+                    position: entry.sortIndex * (SessionLimits.maxSets + 1) + set.sortIndex,
+                    reps: set.reps,
+                    weightKg: set.weightKg
+                )
+            }
+        }
+    }
+
+    // MARK: Helpers
+
+    private func stopStopwatch(_ entry: ExerciseEntry, at date: Date) {
+        entry.durationSeconds = SessionClock.cardioElapsed(
+            stored: entry.durationSeconds, runningSince: entry.cardioStartedAt, now: date
+        )
+        entry.cardioStartedAt = nil
+    }
+
+    private func find<Model: PersistentModel & Identified>(_ type: Model.Type, id: UUID) throws -> Model {
+        var descriptor = FetchDescriptor<Model>(predicate: Model.matching(id))
+        descriptor.fetchLimit = 1
+        guard let model = try context.fetch(descriptor).first else { throw RepositoryError.notFound }
+        return model
+    }
+
+    static func detail(of session: Session) -> SessionDetail {
+        SessionDetail(
+            id: session.id,
+            startedAt: session.startedAt,
+            endedAt: session.endedAt,
+            entries: session.orderedEntries.compactMap { entry in
+                guard let exercise = entry.exercise else { return nil }
+                return EntryDetail(
+                    id: entry.id,
+                    exerciseID: exercise.id,
+                    exerciseName: exercise.name,
+                    exerciseType: exercise.type,
+                    cardioActivity: exercise.cardioActivity,
+                    sets: entry.orderedSets.map { SetDetail(id: $0.id, reps: $0.reps, weightKg: $0.weightKg) },
+                    cardio: CardioValues(
+                        durationSeconds: entry.durationSeconds,
+                        distanceKm: entry.distanceKm,
+                        paceSecondsPerKm: entry.paceSecondsPerKm,
+                        elevationGainM: entry.elevationGainM
+                    ),
+                    cardioStartedAt: entry.cardioStartedAt
+                )
+            }
+        )
+    }
+}
+
+/// Models that can be looked up by their `id`, so one `find` serves them all.
+protocol Identified {
+    static func matching(_ id: UUID) -> Predicate<Self>
+}
+
+extension Session: Identified {
+    static func matching(_ id: UUID) -> Predicate<Session> { #Predicate { $0.id == id } }
+}
+
+extension ExerciseEntry: Identified {
+    static func matching(_ id: UUID) -> Predicate<ExerciseEntry> { #Predicate { $0.id == id } }
+}
+
+extension WorkoutSet: Identified {
+    static func matching(_ id: UUID) -> Predicate<WorkoutSet> { #Predicate { $0.id == id } }
+}
+
+extension Exercise: Identified {
+    static func matching(_ id: UUID) -> Predicate<Exercise> { #Predicate { $0.id == id } }
+}
+
+extension Routine: Identified {
+    static func matching(_ id: UUID) -> Predicate<Routine> { #Predicate { $0.id == id } }
 }

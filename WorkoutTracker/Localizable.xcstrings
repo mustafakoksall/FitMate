@@ -1,6 +1,174 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (= %@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (= %@)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (= %@)"
+          }
+        }
+      }
+    },
+    "%@ kg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kg"
+          }
+        }
+      }
+    },
+    "%@ lb": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ lb"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ lb"
+          }
+        }
+      }
+    },
+    "%lld exercises": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercise"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercises"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld egzersiz"
+          }
+        }
+      }
+    },
+    "%lld sets": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld set"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sets"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld set"
+          }
+        }
+      }
+    },
+    "%lld × %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %@"
+          }
+        }
+      }
+    },
+    "A workout can hold up to %lld exercises.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workout can hold up to %lld exercises."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir antrenmanda en fazla %lld egzersiz olabilir."
+          }
+        }
+      }
+    },
+    "A workout can hold up to %lld sets.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workout can hold up to %lld sets."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir antrenmanda en fazla %lld set olabilir."
+          }
+        }
+      }
+    },
+    "A workout is already running. Finish it first.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workout is already running. Finish it first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaten devam eden bir antrenman var. Önce onu bitirin."
+          }
+        }
+      }
+    },
     "Ab Wheel Rollout": {
       "comment": "Built-in exercise name (Resources/exercises.json)",
       "extractionState": "manual",
@@ -67,6 +235,54 @@
         }
       }
     },
+    "Add set": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add set"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set ekle"
+          }
+        }
+      }
+    },
+    "Add the distance for %@ before finishing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the distance for %@ before finishing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitirmeden önce şunların mesafesini girin: %@."
+          }
+        }
+      }
+    },
+    "Added weight (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added weight (%@)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ek ağırlık (%@)"
+          }
+        }
+      }
+    },
     "Adductors": {
       "localizations": {
         "en": {
@@ -127,6 +343,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu adda bir egzersiz zaten var."
+          }
+        }
+      }
+    },
+    "BW": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BW"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VA"
+          }
+        }
+      }
+    },
+    "BW +": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BW +"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VA +"
+          }
+        }
+      }
+    },
+    "BW + %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BW + %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VA + %@"
           }
         }
       }
@@ -573,6 +837,38 @@
         }
       }
     },
+    "Body weight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut ağırlığı"
+          }
+        }
+      }
+    },
+    "Body weight must be more than 0.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body weight must be more than 0."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut ağırlığı 0’dan büyük olmalıdır."
+          }
+        }
+      }
+    },
     "Bodyweight": {
       "localizations": {
         "en": {
@@ -585,6 +881,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vücut ağırlığı"
+          }
+        }
+      }
+    },
+    "Bodyweight sets count your body weight. Enter your current weight; it is saved as a body measurement.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bodyweight sets count your body weight. Enter your current weight; it is saved as a body measurement."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut ağırlığı setleri vücut ağırlığınızı da sayar. Güncel kilonuzu girin; vücut ölçümü olarak kaydedilir."
           }
         }
       }
@@ -917,6 +1229,22 @@
         }
       }
     },
+    "Check the cardio values: distance and pace must be more than 0, elevation 0 or more.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the cardio values: distance and pace must be more than 0, elevation 0 or more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kardiyo değerlerini kontrol edin: mesafe ve tempo 0’dan büyük, tırmanış 0 veya daha fazla olmalıdır."
+          }
+        }
+      }
+    },
     "Chest": {
       "localizations": {
         "en": {
@@ -1049,6 +1377,22 @@
         }
       }
     },
+    "Create": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oluştur"
+          }
+        }
+      }
+    },
     "Crunch": {
       "comment": "Built-in exercise name (Resources/exercises.json)",
       "extractionState": "manual",
@@ -1115,6 +1459,54 @@
         }
       }
     },
+    "Delete set": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete set"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seti sil"
+          }
+        }
+      }
+    },
+    "Delete this workout?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this workout?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu antrenman silinsin mi?"
+          }
+        }
+      }
+    },
+    "Delete workout": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete workout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanı sil"
+          }
+        }
+      }
+    },
     "Delete “%@”?": {
       "localizations": {
         "en": {
@@ -1127,6 +1519,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” silinsin mi?"
+          }
+        }
+      }
+    },
+    "Distance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesafe"
+          }
+        }
+      }
+    },
+    "Distance must be a number more than 0.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance must be a number more than 0."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesafe 0’dan büyük bir sayı olmalıdır."
+          }
+        }
+      }
+    },
+    "Distance required": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance required"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesafe gerekli"
           }
         }
       }
@@ -1541,6 +1981,38 @@
         }
       }
     },
+    "Duration": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre"
+          }
+        }
+      }
+    },
+    "Duration: minutes and seconds must be whole numbers from 0 to 59.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration: minutes and seconds must be whole numbers from 0 to 59."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre: dakika ve saniye 0 ile 59 arasında tam sayı olmalıdır."
+          }
+        }
+      }
+    },
     "Edit": {
       "localizations": {
         "en": {
@@ -1573,6 +2045,70 @@
         }
       }
     },
+    "Edit set": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit set"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seti düzenle"
+          }
+        }
+      }
+    },
+    "Elevation gain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevation gain"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tırmanış"
+          }
+        }
+      }
+    },
+    "Elevation gain must be a number, 0 or more.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevation gain must be a number, 0 or more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tırmanış 0 veya daha büyük bir sayı olmalıdır."
+          }
+        }
+      }
+    },
+    "End": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş"
+          }
+        }
+      }
+    },
     "Enter a name.": {
       "localizations": {
         "en": {
@@ -1585,6 +2121,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir ad girin."
+          }
+        }
+      }
+    },
+    "Enter the reps.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the reps."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar sayısını girin."
+          }
+        }
+      }
+    },
+    "Enter the weight.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the weight."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağırlığı girin."
           }
         }
       }
@@ -1617,6 +2185,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Egzersiz bulunamadı"
+          }
+        }
+      }
+    },
+    "Exercise options": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise options"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersiz seçenekleri"
+          }
+        }
+      }
+    },
+    "Exercises": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercises"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersizler"
+          }
+        }
+      }
+    },
+    "Finish": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitir"
+          }
+        }
+      }
+    },
+    "Finish workout?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish workout?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman bitirilsin mi?"
+          }
+        }
+      }
+    },
+    "Finished workouts appear here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished workouts appear here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biten antrenmanlar burada görünür."
           }
         }
       }
@@ -1665,6 +2313,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ön omuz"
+          }
+        }
+      }
+    },
+    "Give the routine a name.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give the routine a name."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutine bir ad verin."
           }
         }
       }
@@ -1801,6 +2465,22 @@
         }
       }
     },
+    "Hours": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat"
+          }
+        }
+      }
+    },
     "Inverted Row": {
       "comment": "Built-in exercise name (Resources/exercises.json)",
       "extractionState": "manual",
@@ -1815,6 +2495,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ters Kürek Çekme"
+          }
+        }
+      }
+    },
+    "Its exercises and sets are deleted too. This cannot be undone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its exercises and sets are deleted too. This cannot be undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersizleri ve setleri de silinir. Bu işlem geri alınamaz."
+          }
+        }
+      }
+    },
+    "Its sets are deleted too.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its sets are deleted too."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setleri de silinir."
           }
         }
       }
@@ -1853,6 +2565,22 @@
         }
       }
     },
+    "Last time: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last time: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçen sefer: %@"
+          }
+        }
+      }
+    },
     "Lats": {
       "localizations": {
         "en": {
@@ -1881,6 +2609,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kütüphane"
+          }
+        }
+      }
+    },
+    "Log past workout": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log past workout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş antrenman ekle"
           }
         }
       }
@@ -2167,6 +2911,38 @@
         }
       }
     },
+    "Minutes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dakika"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
+          }
+        }
+      }
+    },
     "Muscle": {
       "localizations": {
         "en": {
@@ -2215,6 +2991,22 @@
         }
       }
     },
+    "New PR": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New PR"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni rekor"
+          }
+        }
+      }
+    },
     "New exercise": {
       "localizations": {
         "en": {
@@ -2259,6 +3051,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Egzersiz yok"
+          }
+        }
+      }
+    },
+    "No routines yet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No routines yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz rutin yok"
           }
         }
       }
@@ -2327,6 +3135,22 @@
         }
       }
     },
+    "Optional. The workout is saved either way.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. The workout is saved either way."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteğe bağlı. Antrenman her durumda kaydedilir."
+          }
+        }
+      }
+    },
     "Other": {
       "localizations": {
         "en": {
@@ -2339,6 +3163,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diğer"
+          }
+        }
+      }
+    },
+    "Pace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo"
+          }
+        }
+      }
+    },
+    "Pace must be more than 0, with seconds from 0 to 59.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace must be more than 0, with seconds from 0 to 59."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo 0’dan büyük olmalı, saniye 0 ile 59 arasında olmalıdır."
+          }
+        }
+      }
+    },
+    "Past workouts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past workouts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş antrenmanlar"
           }
         }
       }
@@ -2459,6 +3331,150 @@
         }
       }
     },
+    "Remove %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldır: %@"
+          }
+        }
+      }
+    },
+    "Remove exercise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersizi kaldır"
+          }
+        }
+      }
+    },
+    "Remove this exercise?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this exercise?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu egzersiz kaldırılsın mı?"
+          }
+        }
+      }
+    },
+    "Reorder exercises": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reorder exercises"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersizleri sırala"
+          }
+        }
+      }
+    },
+    "Reps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reps"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar"
+          }
+        }
+      }
+    },
+    "Reps must be 1 or more.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reps must be 1 or more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar 1 veya daha fazla olmalıdır."
+          }
+        }
+      }
+    },
+    "Reps must be a whole number of 1 or more, and weight 0 or more.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reps must be a whole number of 1 or more, and weight 0 or more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar 1 veya daha büyük bir tam sayı, ağırlık 0 veya daha fazla olmalıdır."
+          }
+        }
+      }
+    },
+    "Reps must be a whole number.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reps must be a whole number."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar tam sayı olmalıdır."
+          }
+        }
+      }
+    },
+    "Routine name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routine name"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutin adı"
+          }
+        }
+      }
+    },
     "Running": {
       "localizations": {
         "en": {
@@ -2505,6 +3521,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaydet"
+          }
+        }
+      }
+    },
+    "Save as routine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as routine"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutin olarak kaydet"
           }
         }
       }
@@ -2557,6 +3589,38 @@
         }
       }
     },
+    "Seconds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saniye"
+          }
+        }
+      }
+    },
+    "Sets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setler"
+          }
+        }
+      }
+    },
     "Settings": {
       "localizations": {
         "en": {
@@ -2605,6 +3669,118 @@
         }
       }
     },
+    "Speed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hız"
+          }
+        }
+      }
+    },
+    "Speed must be a number more than 0.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed must be a number more than 0."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hız 0’dan büyük bir sayı olmalıdır."
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
+        }
+      }
+    },
+    "Start from routine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from routine"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutinden başla"
+          }
+        }
+      }
+    },
+    "Start stopwatch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start stopwatch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kronometreyi başlat"
+          }
+        }
+      }
+    },
+    "Start workout": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start workout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmana başla"
+          }
+        }
+      }
+    },
+    "Started at %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started at %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç: %@"
+          }
+        }
+      }
+    },
     "Stats": {
       "localizations": {
         "en": {
@@ -2617,6 +3793,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "İstatistikler"
+          }
+        }
+      }
+    },
+    "Stop stopwatch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop stopwatch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kronometreyi durdur"
           }
         }
       }
@@ -2649,6 +3841,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Değişiklik kaydedilemedi."
+          }
+        }
+      }
+    },
+    "The end time must be after the start time, and not in the future.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The end time must be after the start time, and not in the future."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş zamanı başlangıçtan sonra olmalı ve gelecekte olmamalıdır."
+          }
+        }
+      }
+    },
+    "The end time must be after the start time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The end time must be after the start time."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitiş zamanı başlangıçtan sonra olmalıdır."
+          }
+        }
+      }
+    },
+    "The stopwatch stopped after 24 hours. When did this workout really end?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stopwatch stopped after 24 hours. When did this workout really end?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kronometre 24 saat sonra durdu. Bu antrenman gerçekte ne zaman bitti?"
+          }
+        }
+      }
+    },
+    "The stopwatch stopped at 24 hours. Check the duration.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stopwatch stopped at 24 hours. Check the duration."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kronometre 24 saatte durdu. Süreyi kontrol edin."
+          }
+        }
+      }
+    },
+    "The weight must be 0 or more.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The weight must be 0 or more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağırlık 0 veya daha fazla olmalıdır."
+          }
+        }
+      }
+    },
+    "The weight must be a number.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The weight must be a number."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağırlık bir sayı olmalıdır."
           }
         }
       }
@@ -2797,6 +4085,38 @@
         }
       }
     },
+    "Weight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağırlık"
+          }
+        }
+      }
+    },
+    "Weight (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight (%@)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağırlık (%@)"
+          }
+        }
+      }
+    },
     "Workout": {
       "localizations": {
         "en": {
@@ -2809,6 +4129,230 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antrenman"
+          }
+        }
+      }
+    },
+    "Workout deleted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout deleted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman silindi"
+          }
+        }
+      }
+    },
+    "Workout left open?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workout left open?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman açık mı kaldı?"
+          }
+        }
+      }
+    },
+    "Your body weight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your body weight"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut ağırlığınız"
+          }
+        }
+      }
+    },
+    "ft": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ft"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ft"
+          }
+        }
+      }
+    },
+    "kg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg"
+          }
+        }
+      }
+    },
+    "km": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km"
+          }
+        }
+      }
+    },
+    "km/h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km/h"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "km/sa"
+          }
+        }
+      }
+    },
+    "lb": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lb"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lb"
+          }
+        }
+      }
+    },
+    "m": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "m"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "m"
+          }
+        }
+      }
+    },
+    "mi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mi"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mil"
+          }
+        }
+      }
+    },
+    "min/100 m": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min/100 m"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dk/100 m"
+          }
+        }
+      }
+    },
+    "min/km": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min/km"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dk/km"
+          }
+        }
+      }
+    },
+    "min/mi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min/mi"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dk/mil"
+          }
+        }
+      }
+    },
+    "mph": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mph"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mil/sa"
           }
         }
       }

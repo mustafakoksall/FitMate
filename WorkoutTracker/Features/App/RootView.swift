@@ -59,12 +59,14 @@ struct RootView: View {
     #endif
 }
 
-/// The screen for one section. Everything except Library is a placeholder for now.
+/// The screen for one section. Calendar, Body and Stats are placeholders for now.
 struct SectionView: View {
     var section: AppSection
 
     var body: some View {
         switch section {
+        case .workout:
+            WorkoutHomeView()
         case .library:
             LibraryView()
         default:
@@ -89,4 +91,5 @@ struct PlaceholderView: View {
 #Preview {
     RootView()
         .environment(ExerciseStore.preview)
+        .environment(WorkoutStore.preview)
 }

@@ -15,6 +15,12 @@ protocol RoutineRepository {
     func addItem(to routine: Routine, exercise: Exercise, plannedSetCount: Int?) throws -> RoutineItem
     func deleteItem(_ item: RoutineItem) throws
     func delete(_ routine: Routine) throws
+
+    /// Routines as plain values, in the user's order.
+    func summaries() throws -> [RoutineSummary]
+    /// A new routine from a list of exercises, e.g. "Save as routine" on Finish (FR-WL-1).
+    @discardableResult
+    func create(name: String, items: [(exerciseID: UUID, plannedSetCount: Int?)]) throws -> UUID
 }
 
 final class SwiftDataRoutineRepository: RoutineRepository {
@@ -80,5 +86,26 @@ final class SwiftDataRoutineRepository: RoutineRepository {
     func delete(_ routine: Routine) throws {
         context.delete(routine)
         try context.save()
+    }
+
+    func summaries() throws -> [RoutineSummary] {
+        try all().map { RoutineSummary(id: $0.id, name: $0.name, itemCount: $0.items?.count ?? 0) }
+    }
+
+    @discardableResult
+    func create(name: String, items: [(exerciseID: UUID, plannedSetCount: Int?)]) throws -> UUID {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { throw RepositoryError.invalidRoutineName }
+        let routine = try create(name: trimmed)
+        for (index, item) in items.enumerated() {
+            var descriptor = FetchDescriptor<Exercise>(predicate: Exercise.matching(item.exerciseID))
+            descriptor.fetchLimit = 1
+            guard let exercise = try context.fetch(descriptor).first else { continue }
+            let routineItem = RoutineItem(exercise: exercise, sortIndex: index, plannedSetCount: item.plannedSetCount)
+            context.insert(routineItem)
+            routineItem.routine = routine
+        }
+        try context.save()
+        return routine.id
     }
 }

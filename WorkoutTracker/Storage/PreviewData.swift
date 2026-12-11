@@ -24,4 +24,16 @@ enum PreviewData {
     static var exerciseRepository: any ExerciseRepository {
         SwiftDataExerciseRepository(context: container.mainContext)
     }
+
+    static var sessionRepository: any SessionRepository {
+        SwiftDataSessionRepository(context: container.mainContext)
+    }
+
+    static var measurementRepository: any MeasurementRepository {
+        SwiftDataMeasurementRepository(context: container.mainContext)
+    }
+
+    static var routineRepository: any RoutineRepository {
+        SwiftDataRoutineRepository(context: container.mainContext)
+    }
 }

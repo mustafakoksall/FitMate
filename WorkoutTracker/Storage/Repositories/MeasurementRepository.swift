@@ -13,6 +13,11 @@ protocol MeasurementRepository {
     func create(takenAt: Date) throws -> Measurement
     func save() throws
     func delete(_ measurement: Measurement) throws
+
+    /// Every recorded body weight, as plain values for the calculations (section 6.1).
+    func bodyWeightSamples() throws -> [BodyWeightSample]
+    /// Saves a record holding only a body weight (FR-WL-7).
+    func recordBodyWeight(kg: Double, at date: Date) throws
 }
 
 final class SwiftDataMeasurementRepository: MeasurementRepository {
@@ -59,6 +64,24 @@ final class SwiftDataMeasurementRepository: MeasurementRepository {
 
     func delete(_ measurement: Measurement) throws {
         context.delete(measurement)
+        try context.save()
+    }
+
+    func bodyWeightSamples() throws -> [BodyWeightSample] {
+        let descriptor = FetchDescriptor<Measurement>(
+            predicate: #Predicate { $0.weightKg != nil },
+            sortBy: [SortDescriptor(\.takenAt)]
+        )
+        return try context.fetch(descriptor).compactMap { record in
+            record.weightKg.map { BodyWeightSample(takenAt: record.takenAt, weightKg: $0) }
+        }
+    }
+
+    func recordBodyWeight(kg: Double, at date: Date) throws {
+        guard kg > 0, kg.isFinite else { throw RepositoryError.invalidBodyWeight }
+        let measurement = Measurement(takenAt: date)
+        measurement.weightKg = kg
+        context.insert(measurement)
         try context.save()
     }
 }

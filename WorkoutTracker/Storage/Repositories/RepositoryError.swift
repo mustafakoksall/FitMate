@@ -14,4 +14,14 @@ enum RepositoryError: Error, Equatable {
     case exerciseInUse
     /// The exercise draft has problems (see `ExerciseDraft.problems`).
     case invalidExercise
+    /// FR-WL-1: only one session can run at a time.
+    case sessionAlreadyRunning
+    /// FR-WL-3: the end must come after the start, and not in the future.
+    case invalidTimes
+    /// FR-CA-3: a cardio value is out of range (see `CardioValues.problems`).
+    case invalidCardio
+    /// A body weight must be more than 0.
+    case invalidBodyWeight
+    /// A routine needs a name.
+    case invalidRoutineName
 }
