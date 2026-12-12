@@ -36,4 +36,8 @@ enum PreviewData {
     static var routineRepository: any RoutineRepository {
         SwiftDataRoutineRepository(context: container.mainContext)
     }
+
+    static var backupRepository: any BackupRepository {
+        SwiftDataBackupRepository(context: container.mainContext)
+    }
 }

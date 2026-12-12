@@ -121,6 +121,22 @@
         }
       }
     },
+    "A backup is one JSON file with all your data. Keep it somewhere safe, such as iCloud Drive, or use it to move your data to another device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A backup is one JSON file with all your data. Keep it somewhere safe, such as iCloud Drive, or use it to move your data to another device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek, tüm verilerinizi içeren tek bir JSON dosyasıdır. iCloud Drive gibi güvenli bir yerde saklayın ya da verilerinizi başka bir cihaza taşımak için kullanın."
+          }
+        }
+      }
+    },
     "A workout can hold up to %lld exercises.": {
       "localizations": {
         "en": {
@@ -409,6 +425,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sırt Ekstansiyonu"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedekleme"
+          }
+        }
+      }
+    },
+    "Backup date: %@\nWorkouts: %lld\nMeasurements: %lld\n\nImporting it replaces all your current data, including exercises, routines and your profile. This can't be undone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup date: %@\nWorkouts: %lld\nMeasurements: %lld\n\nImporting it replaces all your current data, including exercises, routines and your profile. This can't be undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek tarihi: %@\nAntrenmanlar: %lld\nÖlçümler: %lld\n\nİçe aktarmak; egzersizler, rutinler ve profiliniz dahil tüm mevcut verilerinizin yerini alır. Bu işlem geri alınamaz."
           }
         }
       }
@@ -913,6 +961,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hazır egzersizler gizlenebilir ama silinemez. Gizlenen egzersizler geçmiş antrenmanlarda kalır."
+          }
+        }
+      }
+    },
+    "CSV files open in Numbers, Excel and other spreadsheet apps. They can't be imported back; use a backup for that.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV files open in Numbers, Excel and other spreadsheet apps. They can't be imported back; use a backup for that."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV dosyaları Numbers, Excel ve diğer tablo uygulamalarında açılır. Geri içe aktarılamazlar; bunun için yedek kullanın."
           }
         }
       }
@@ -2253,6 +2317,54 @@
         }
       }
     },
+    "Export backup…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export backup…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedeği dışa aktar…"
+          }
+        }
+      }
+    },
+    "Export measurements as CSV…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export measurements as CSV…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümleri CSV olarak dışa aktar…"
+          }
+        }
+      }
+    },
+    "Export sessions as CSV…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export sessions as CSV…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenmanları CSV olarak dışa aktar…"
+          }
+        }
+      }
+    },
     "Finish": {
       "localizations": {
         "en": {
@@ -2513,6 +2625,22 @@
         }
       }
     },
+    "Import backup…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import backup…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedeği içe aktar…"
+          }
+        }
+      }
+    },
     "Inverted Row": {
       "comment": "Built-in exercise name (Resources/exercises.json)",
       "extractionState": "manual",
@@ -2609,6 +2737,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kettlebell Salınımı"
+          }
+        }
+      }
+    },
+    "Last backup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last backup"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son yedekleme"
           }
         }
       }
@@ -3039,6 +3183,22 @@
         }
       }
     },
+    "Never": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiç yapılmadı"
+          }
+        }
+      }
+    },
     "New PR": {
       "localizations": {
         "en": {
@@ -3443,6 +3603,38 @@
         }
       }
     },
+    "Replace all data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace all data"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm verileri değiştir"
+          }
+        }
+      }
+    },
+    "Replace all data?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace all data?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm veriler değiştirilsin mi?"
+          }
+        }
+      }
+    },
     "Reps": {
       "localizations": {
         "en": {
@@ -3749,6 +3941,22 @@
         }
       }
     },
+    "Spreadsheet export": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spreadsheet export"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablo olarak dışa aktarma"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "en": {
@@ -3877,6 +4085,38 @@
         }
       }
     },
+    "The backup could not be imported. Your data was not changed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup could not be imported. Your data was not changed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek içe aktarılamadı. Verileriniz değiştirilmedi."
+          }
+        }
+      }
+    },
+    "The backup was imported.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup was imported."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yedek içe aktarıldı."
+          }
+        }
+      }
+    },
     "The change could not be saved.": {
       "localizations": {
         "en": {
@@ -3921,6 +4161,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitiş zamanı başlangıçtan sonra olmalıdır."
+          }
+        }
+      }
+    },
+    "The file could not be created.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be created."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya oluşturulamadı."
+          }
+        }
+      }
+    },
+    "The file could not be opened.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be opened."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya açılamadı."
+          }
+        }
+      }
+    },
+    "The file could not be saved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file could not be saved."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya kaydedilemedi."
           }
         }
       }
@@ -3989,6 +4277,38 @@
         }
       }
     },
+    "This backup is damaged: some records point to data that is missing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup is damaged: some records point to data that is missing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yedek bozuk: bazı kayıtlar eksik verilere bağlı."
+          }
+        }
+      }
+    },
+    "This backup was made by a newer version of the app. Update the app to import it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This backup was made by a newer version of the app. Update the app to import it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu yedek uygulamanın daha yeni bir sürümüyle oluşturulmuş. İçe aktarmak için uygulamayı güncelleyin."
+          }
+        }
+      }
+    },
     "This cannot be undone.": {
       "localizations": {
         "en": {
@@ -4033,6 +4353,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu egzersiz kayıtlı antrenmanlarda kullanıldığı için türü değiştirilemez."
+          }
+        }
+      }
+    },
+    "This file can't be read as a backup.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file can't be read as a backup."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya yedek olarak okunamıyor."
+          }
+        }
+      }
+    },
+    "This file is not a Workout Tracker backup.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is not a Workout Tracker backup."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya bir Workout Tracker yedeği değil."
           }
         }
       }
@@ -4229,6 +4581,22 @@
         }
       }
     },
+    "You haven't made a backup yet. Export one to keep your data safe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven't made a backup yet. Export one to keep your data safe."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz yedek almadınız. Verilerinizi güvende tutmak için bir yedek dışa aktarın."
+          }
+        }
+      }
+    },
     "Your body weight": {
       "localizations": {
         "en": {
@@ -4241,6 +4609,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vücut ağırlığınız"
+          }
+        }
+      }
+    },
+    "Your last backup is more than 14 days old. Export a new one to keep your data safe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your last backup is more than 14 days old. Export a new one to keep your data safe."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son yedeğiniz 14 günden eski. Verilerinizi güvende tutmak için yeni bir yedek dışa aktarın."
           }
         }
       }

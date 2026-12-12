@@ -92,4 +92,5 @@ struct PlaceholderView: View {
     RootView()
         .environment(ExerciseStore.preview)
         .environment(WorkoutStore.preview)
+        .environment(BackupStore.preview)
 }

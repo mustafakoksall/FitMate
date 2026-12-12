@@ -8,6 +8,8 @@ import SwiftData
     @State private var exerciseStore: ExerciseStore
     /// Workout tab state: the running session and past sessions.
     @State private var workoutStore: WorkoutStore
+    /// Settings backup state; an import reloads the other two stores.
+    @State private var backupStore: BackupStore
 
     init() {
         let container: ModelContainer
@@ -24,13 +26,22 @@ import SwiftData
         }
         self.container = container
         let context = container.mainContext
-        _exerciseStore = State(initialValue: ExerciseStore(
+        let exerciseStore = ExerciseStore(
             repository: SwiftDataExerciseRepository(context: context)
-        ))
-        _workoutStore = State(initialValue: WorkoutStore(
+        )
+        let workoutStore = WorkoutStore(
             sessions: SwiftDataSessionRepository(context: context),
             measurements: SwiftDataMeasurementRepository(context: context),
             routines: SwiftDataRoutineRepository(context: context)
+        )
+        _exerciseStore = State(initialValue: exerciseStore)
+        _workoutStore = State(initialValue: workoutStore)
+        _backupStore = State(initialValue: BackupStore(
+            repository: SwiftDataBackupRepository(context: context),
+            didImport: {
+                exerciseStore.reload()
+                workoutStore.reload()
+            }
         ))
     }
 
@@ -39,6 +50,7 @@ import SwiftData
             RootView()
                 .environment(exerciseStore)
                 .environment(workoutStore)
+                .environment(backupStore)
         }
         .modelContainer(container)
 
@@ -46,6 +58,7 @@ import SwiftData
         // The standard Mac Settings window (⌘,).
         Settings {
             SettingsView()
+                .environment(backupStore)
         }
         #endif
     }

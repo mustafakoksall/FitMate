@@ -117,6 +117,13 @@ enum SchemaV1: VersionedSchema {
             self.roleRaw = role.rawValue
         }
 
+        /// Backup import (FR-SE-6): a row whose links are set afterwards, and may stay empty.
+        /// Initializers are not stored, so adding one does not change the schema.
+        init(id: UUID, role: MuscleRole) {
+            self.id = id
+            self.roleRaw = role.rawValue
+        }
+
         var role: MuscleRole {
             get { MuscleRole(rawValue: roleRaw) ?? .primary }
             set { roleRaw = newValue.rawValue }
@@ -157,6 +164,14 @@ enum SchemaV1: VersionedSchema {
         init(id: UUID = UUID(), exercise: Exercise, sortIndex: Int, plannedSetCount: Int? = nil) {
             self.id = id
             self.exercise = exercise
+            self.sortIndex = sortIndex
+            self.plannedSetCount = plannedSetCount
+        }
+
+        /// Backup import (FR-SE-6): a row whose links are set afterwards, and may stay empty.
+        /// Initializers are not stored, so adding one does not change the schema.
+        init(id: UUID, sortIndex: Int, plannedSetCount: Int?) {
+            self.id = id
             self.sortIndex = sortIndex
             self.plannedSetCount = plannedSetCount
         }
@@ -210,6 +225,13 @@ enum SchemaV1: VersionedSchema {
         init(id: UUID = UUID(), exercise: Exercise, sortIndex: Int) {
             self.id = id
             self.exercise = exercise
+            self.sortIndex = sortIndex
+        }
+
+        /// Backup import (FR-SE-6): a row whose links are set afterwards, and may stay empty.
+        /// Initializers are not stored, so adding one does not change the schema.
+        init(id: UUID, sortIndex: Int) {
+            self.id = id
             self.sortIndex = sortIndex
         }
 
