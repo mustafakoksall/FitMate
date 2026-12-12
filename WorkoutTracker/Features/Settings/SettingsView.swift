@@ -21,7 +21,10 @@ struct SettingsView: View {
 struct BackupSection: View {
     @Environment(BackupStore.self) private var store
 
+    /// The file being saved. Kept until the save panel reports back, because the
+    /// result handler needs its kind; closing the panel only clears `isExporting`.
     @State private var exportFile: ExportFile?
+    @State private var isExporting = false
     @State private var isImporting = false
 
     var body: some View {
@@ -47,7 +50,7 @@ struct BackupSection: View {
                 }
             }
             Button("Export backup…", systemImage: "square.and.arrow.up") {
-                exportFile = store.makeExport(.backup)
+                startExport(.backup)
             }
             Button("Import backup…", systemImage: "square.and.arrow.down") {
                 isImporting = true
@@ -66,10 +69,10 @@ struct BackupSection: View {
 
         Section {
             Button("Export sessions as CSV…", systemImage: "tablecells") {
-                exportFile = store.makeExport(.sessionsCSV)
+                startExport(.sessionsCSV)
             }
             Button("Export measurements as CSV…", systemImage: "tablecells") {
-                exportFile = store.makeExport(.measurementsCSV)
+                startExport(.measurementsCSV)
             }
         } header: {
             Text("Spreadsheet export")
@@ -78,7 +81,7 @@ struct BackupSection: View {
         }
         // One exporter for all three files: SwiftUI shows only one per view.
         .fileExporter(
-            isPresented: Binding(get: { exportFile != nil }, set: { if !$0 { exportFile = nil } }),
+            isPresented: $isExporting,
             document: exportFile,
             contentType: exportFile?.contentType ?? .json,
             defaultFilename: exportFile?.name
@@ -106,6 +109,13 @@ struct BackupSection: View {
         } message: {
             if let message = store.message { Text(message) }
         }
+    }
+
+    private func startExport(_ kind: BackupStore.ExportKind) {
+        // A second tap while the panel is opening would swap the file under it.
+        guard !isExporting, let file = store.makeExport(kind) else { return }
+        exportFile = file
+        isExporting = true
     }
 }
 
