@@ -80,12 +80,16 @@ nonisolated enum CSVExport {
     }
 
     /// `60` for whole numbers, `77.5` otherwise; empty when there is no value.
+    /// Rounded to 3 decimals: whole milliseconds for a stopwatch duration
+    /// (`2281.7751619815826` → `2281.775`), and more than any weight or tape
+    /// measurement needs. Only the CSV is rounded; the JSON backup keeps every digit.
     static func number(_ value: Double?) -> String {
         guard let value, value.isFinite else { return "" }
-        if value == value.rounded(), abs(value) < 1e15 {
-            return String(Int64(value))
+        let rounded = (value * 1000).rounded() / 1000
+        if rounded == rounded.rounded(), abs(rounded) < 1e15 {
+            return String(Int64(rounded))
         }
-        return String(value)
+        return String(rounded)
     }
 
     private static func date(_ value: Date?) -> String {

@@ -315,6 +315,16 @@ struct BackupTests {
         #expect(lines[6].contains(",2027-01-16T08:00:00.250Z,,Rowing,cardio,1,"))
     }
 
+    @Test func csvNumbersAreRoundedToThreeDecimals() {
+        #expect(CSVExport.number(2281.7751619815826) == "2281.775")
+        #expect(CSVExport.number(0.1 + 0.2) == "0.3")
+        #expect(CSVExport.number(59.9996) == "60")
+        #expect(CSVExport.number(80.25) == "80.25")
+        #expect(CSVExport.number(60) == "60")
+        #expect(CSVExport.number(nil) == "")
+        #expect(CSVExport.number(.infinity) == "")
+    }
+
     @Test func measurementsCSVHasEveryColumn() throws {
         let backup = try export(try makeFullDatabase())
         let text = try #require(String(data: CSVExport.measurements(backup).dropFirst(3), encoding: .utf8))
