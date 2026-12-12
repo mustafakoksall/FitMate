@@ -24,6 +24,10 @@ enum RepositoryError: Error, Equatable {
     case invalidBodyWeight
     /// A routine needs a name.
     case invalidRoutineName
+    /// FR-RT-2: a routine holds at most as many exercises as one session (FR-WL-4).
+    case tooManyRoutineItems
+    /// FR-RT-2: a planned set count must be within `RoutineRules.plannedSetRange`.
+    case invalidPlannedSetCount
     /// A session with no exercises is discarded, not finished.
     case emptySession
 }

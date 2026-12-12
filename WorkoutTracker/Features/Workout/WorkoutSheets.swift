@@ -5,6 +5,8 @@ import SwiftUI
 struct FinishSheet: View {
     var detail: SessionDetail
     var name: (EntryDetail) -> String
+    /// The routine that already holds these exercises, if any; then no new one is offered.
+    var alreadySavedAs: String?
     /// The routine name, or nil to save no routine. Returns false if it failed.
     var onFinish: (String?) -> Bool
 
@@ -13,6 +15,7 @@ struct FinishSheet: View {
     @State private var routineName = ""
 
     private var missingDistance: [EntryDetail] { detail.entriesMissingDistance }
+    private var savesNewRoutine: Bool { savesRoutine && alreadySavedAs == nil }
 
     var body: some View {
         NavigationStack {
@@ -39,14 +42,24 @@ struct FinishSheet: View {
                     }
                 }
 
-                Section {
-                    Toggle("Save as routine", isOn: $savesRoutine)
-                        .frame(minHeight: 44)
-                    if savesRoutine {
-                        TextField("Routine name", text: $routineName)
+                if let alreadySavedAs {
+                    Section {
+                        Label {
+                            Text("These exercises are already saved as the routine “\(alreadySavedAs)”.")
+                        } icon: {
+                            Image(systemName: "checkmark.circle.fill")
+                        }
                     }
-                } footer: {
-                    Text("Optional. The workout is saved either way.")
+                } else {
+                    Section {
+                        Toggle("Save as routine", isOn: $savesRoutine)
+                            .frame(minHeight: 44)
+                        if savesRoutine {
+                            TextField("Routine name", text: $routineName)
+                        }
+                    } footer: {
+                        Text("Optional. The workout is saved either way.")
+                    }
                 }
             }
             .navigationTitle("Finish workout?")
@@ -56,10 +69,10 @@ struct FinishSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Finish") {
-                        if onFinish(savesRoutine ? routineName : nil) { dismiss() }
+                        if onFinish(savesNewRoutine ? routineName : nil) { dismiss() }
                     }
                     .disabled(!missingDistance.isEmpty
-                              || (savesRoutine && routineName.trimmingCharacters(in: .whitespaces).isEmpty))
+                              || (savesNewRoutine && RoutineRules.name(routineName) == nil))
                 }
             }
         }
@@ -236,5 +249,50 @@ struct ReorderEntriesSheet: View {
         #if os(macOS)
         .frame(minWidth: 360, minHeight: 400)
         #endif
+    }
+}
+
+/// FR-RT-1: names a routine, for creating, renaming or duplicating one.
+struct RoutineNameSheet: View {
+    var title: LocalizedStringResource
+    var initialName: String
+    var actionTitle: LocalizedStringResource
+    /// Returns false if saving failed, so the sheet stays open.
+    var onSave: (String) -> Bool
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @FocusState private var isFocused: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField("Routine name", text: $name)
+                    .focused($isFocused)
+                    .onSubmit(save)
+            }
+            .navigationTitle(Text(title))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(action: save) { Text(actionTitle) }
+                        .disabled(RoutineRules.name(name) == nil)
+                }
+            }
+            .onAppear {
+                name = initialName
+                isFocused = true
+            }
+        }
+        #if os(macOS)
+        .frame(minWidth: 360, minHeight: 160)
+        #endif
+    }
+
+    private func save() {
+        guard RoutineRules.name(name) != nil else { return }
+        if onSave(name) { dismiss() }
     }
 }

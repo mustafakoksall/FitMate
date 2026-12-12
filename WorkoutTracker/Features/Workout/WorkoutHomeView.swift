@@ -13,6 +13,7 @@ struct WorkoutHomeView: View {
     @State private var isLoggingPastSession = false
     @State private var openedSession: SessionRoute?
     @State private var sessionToDelete: SessionSummary?
+    @State private var isShowingRoutines = false
 
     var body: some View {
         Group {
@@ -25,6 +26,13 @@ struct WorkoutHomeView: View {
         }
         .navigationDestination(item: $openedSession) { route in
             SessionView(sessionID: route.id)
+        }
+        .navigationDestination(isPresented: $isShowingRoutines) {
+            RoutinesView()
+        }
+        // Starting a workout from Routines goes straight to the running session.
+        .onChange(of: store.runningSessionID) { _, runningID in
+            if runningID != nil { isShowingRoutines = false }
         }
         .onAppear { store.reload() }
         .alert("Something went wrong", isPresented: Binding(
@@ -58,6 +66,15 @@ struct WorkoutHomeView: View {
                     }
                 } label: {
                     Label("Start from routine", systemImage: "list.bullet.rectangle")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.bordered)
+                .listRowSeparator(.hidden)
+
+                Button {
+                    isShowingRoutines = true
+                } label: {
+                    Label("Routines", systemImage: "square.stack.3d.up")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.bordered)

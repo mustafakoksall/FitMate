@@ -15,6 +15,8 @@ final class SessionEditor {
     private(set) var lastSessionSets: [UUID: [SetValues]] = [:]
     /// Every recorded body weight, for bodyweight loads (FR-WL-6).
     private(set) var bodyWeights: [BodyWeightSample] = []
+    /// Every routine, to tell whether this workout is already saved as one (FR-WL-1).
+    private(set) var savedRoutines: [RoutineDetail] = []
     /// A problem to show in an alert.
     var message: LocalizedStringResource?
 
@@ -43,6 +45,7 @@ final class SessionEditor {
             let detail = try sessions.detail(id: sessionID)
             self.detail = detail
             bodyWeights = try measurements.bodyWeightSamples()
+            savedRoutines = try routines.details()
             guard let detail else {
                 prSetIDs = []
                 lastSessionSets = [:]
@@ -90,6 +93,13 @@ final class SessionEditor {
         )
     }
 
+    /// The routine that already holds exactly this workout's exercises, in this
+    /// order, if any. Finish then offers no "Save as routine" (FR-WL-1).
+    var savedRoutineName: String? {
+        guard let detail else { return nil }
+        return RoutineMatch.matching(exerciseIDs: detail.entries.map(\.exerciseID), in: savedRoutines)?.name
+    }
+
     // MARK: Session
 
     func setTimes(start: Date, end: Date) {
@@ -97,11 +107,12 @@ final class SessionEditor {
     }
 
     /// Ends the session. With a routine name, the exercises are also saved as
-    /// a new routine (FR-WL-1); without one, nothing else is saved.
+    /// a new routine (FR-WL-1); without one, nothing else is saved. A workout
+    /// already saved as a routine is never saved again.
     @discardableResult
     func finish(at date: Date, saveAsRoutineNamed routineName: String?) -> Bool {
         perform {
-            if let routineName, let detail {
+            if let routineName, let detail, savedRoutineName == nil {
                 let items = detail.entries.map { entry in
                     (exerciseID: entry.exerciseID, plannedSetCount: entry.sets.isEmpty ? nil : entry.sets.count)
                 }

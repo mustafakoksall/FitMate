@@ -17,6 +17,22 @@
         }
       }
     },
+    "%@ copy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ copy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kopyası"
+          }
+        }
+      }
+    },
     "%@ kg": {
       "localizations": {
         "en": {
@@ -133,6 +149,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yedek, tüm verilerinizi içeren tek bir JSON dosyasıdır. iCloud Drive gibi güvenli bir yerde saklayın ya da verilerinizi başka bir cihaza taşımak için kullanın."
+          }
+        }
+      }
+    },
+    "A routine can hold up to %lld exercises.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A routine can hold up to %lld exercises."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir rutinde en fazla %lld egzersiz olabilir."
+          }
+        }
+      }
+    },
+    "A routine is a list of exercises you do often. Start a workout from it to skip adding them one by one.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A routine is a list of exercises you do often. Start a workout from it to skip adding them one by one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutin, sık yaptığın egzersizlerin listesidir. Egzersizleri tek tek eklemek yerine antrenmanı rutinden başlat."
           }
         }
       }
@@ -279,6 +327,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitirmeden önce şunların mesafesini girin: %@."
+          }
+        }
+      }
+    },
+    "Add the exercises for this routine. You can plan how many sets to do for each.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the exercises for this routine. You can plan how many sets to do for each."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rutinin egzersizlerini ekle. Her biri için kaç set yapacağını planlayabilirsin."
           }
         }
       }
@@ -1523,6 +1587,22 @@
         }
       }
     },
+    "Delete routine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete routine"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutini sil"
+          }
+        }
+      }
+    },
     "Delete set": {
       "localizations": {
         "en": {
@@ -1535,6 +1615,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seti sil"
+          }
+        }
+      }
+    },
+    "Delete this routine?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this routine?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rutin silinsin mi?"
           }
         }
       }
@@ -1679,6 +1775,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bitti"
+          }
+        }
+      }
+    },
+    "Drag exercises to change their order.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag exercises to change their order."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırayı değiştirmek için egzersizleri sürükle."
           }
         }
       }
@@ -2073,6 +2185,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dambılla Bilek Bükme"
+          }
+        }
+      }
+    },
+    "Duplicate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
+          }
+        }
+      }
+    },
+    "Duplicate routine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate routine"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutini kopyala"
           }
         }
       }
@@ -3231,6 +3375,22 @@
         }
       }
     },
+    "New routine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New routine"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni rutin"
+          }
+        }
+      }
+    },
     "No exercise matches these filters.": {
       "localizations": {
         "en": {
@@ -3259,6 +3419,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Egzersiz yok"
+          }
+        }
+      }
+    },
+    "No plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan yok"
           }
         }
       }
@@ -3419,6 +3595,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçmiş antrenmanlar"
+          }
+        }
+      }
+    },
+    "Past workouts started from it are not changed.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past workouts started from it are not changed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rutinden başlatılan geçmiş antrenmanlar değişmez."
+          }
+        }
+      }
+    },
+    "Planned sets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planned sets"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planlanan set"
+          }
+        }
+      }
+    },
+    "Planned sets must be between %lld and %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planned sets must be between %1$lld and %2$lld."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planlanan set sayısı %1$lld ile %2$lld arasında olmalı."
           }
         }
       }
@@ -3587,6 +3811,38 @@
         }
       }
     },
+    "Rename": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden adlandır"
+          }
+        }
+      }
+    },
+    "Rename routine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename routine"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutini yeniden adlandır"
+          }
+        }
+      }
+    },
     "Reorder exercises": {
       "localizations": {
         "en": {
@@ -3699,6 +3955,22 @@
         }
       }
     },
+    "Routine deleted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routine deleted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutin silindi"
+          }
+        }
+      }
+    },
     "Routine name": {
       "localizations": {
         "en": {
@@ -3711,6 +3983,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rutin adı"
+          }
+        }
+      }
+    },
+    "Routines": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routines"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rutinler"
           }
         }
       }
@@ -4273,6 +4561,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ağırlık bir sayı olmalıdır."
+          }
+        }
+      }
+    },
+    "These exercises are already saved as the routine “%@”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These exercises are already saved as the routine “%@”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu egzersizler zaten “%@” rutini olarak kayıtlı."
           }
         }
       }

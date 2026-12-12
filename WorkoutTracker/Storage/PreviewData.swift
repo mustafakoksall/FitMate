@@ -15,6 +15,10 @@ enum PreviewData {
             for exercise in exercises.prefix(3) {
                 try sessions.addEntry(to: session, exercise: exercise)
             }
+            try SwiftDataRoutineRepository(context: context).create(
+                name: "Push day",
+                items: exercises.prefix(3).enumerated().map { (exerciseID: $1.id, plannedSetCount: $0 == 0 ? 3 : nil) }
+            )
             return container
         } catch {
             fatalError("Preview data failed: \(error)")

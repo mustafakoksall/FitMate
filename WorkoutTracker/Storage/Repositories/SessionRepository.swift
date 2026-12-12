@@ -386,3 +386,7 @@ extension Exercise: Identified {
 extension Routine: Identified {
     static func matching(_ id: UUID) -> Predicate<Routine> { #Predicate { $0.id == id } }
 }
+
+extension RoutineItem: Identified {
+    static func matching(_ id: UUID) -> Predicate<RoutineItem> { #Predicate { $0.id == id } }
+}

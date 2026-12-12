@@ -102,7 +102,7 @@ private struct SessionContent: View {
             )
         }
         .sheet(isPresented: $isFinishing) {
-            FinishSheet(detail: detail, name: name(of:)) { routineName in
+            FinishSheet(detail: detail, name: name(of:), alreadySavedAs: editor.savedRoutineName) { routineName in
                 editor.finish(at: .now, saveAsRoutineNamed: routineName)
             }
         }

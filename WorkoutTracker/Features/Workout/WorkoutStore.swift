@@ -63,6 +63,46 @@ final class WorkoutStore {
         perform { try sessions.deleteSession(id: id) }
     }
 
+    // MARK: Routines (FR-RT-1)
+
+    /// An empty routine, placed last. Returns its id to open it, or nil if it failed.
+    func createRoutine(name: String) -> UUID? {
+        var id: UUID?
+        perform { id = try routineRepository.create(name: name, items: []) }
+        return id
+    }
+
+    @discardableResult
+    func renameRoutine(id: UUID, to name: String) -> Bool {
+        perform { try routineRepository.rename(id: id, to: name) }
+    }
+
+    @discardableResult
+    func duplicateRoutine(id: UUID, name: String) -> Bool {
+        perform { try routineRepository.duplicate(id: id, name: name) }
+    }
+
+    /// The screen asks for confirmation first.
+    func deleteRoutine(id: UUID) {
+        perform { try routineRepository.delete(id: id) }
+    }
+
+    /// Saves `routineIDs` as the routines' new order.
+    func moveRoutines(to routineIDs: [UUID]) {
+        perform { try routineRepository.move(to: routineIDs) }
+    }
+
+    /// The editing state for one routine's screen.
+    func makeRoutineEditor(routineID: UUID) -> RoutineEditor {
+        RoutineEditor(
+            routineID: routineID,
+            routines: routineRepository,
+            didChange: { [weak self] in self?.reload() }
+        )
+    }
+
+    // MARK: Sessions
+
     /// The editing state for one session's screen.
     func makeEditor(sessionID: UUID) -> SessionEditor {
         SessionEditor(
@@ -74,13 +114,18 @@ final class WorkoutStore {
         )
     }
 
-    private func perform(_ action: () throws -> Void) {
+    /// Runs a change, shows any problem in an alert, then reloads.
+    /// Returns false if the change was refused.
+    @discardableResult
+    private func perform(_ action: () throws -> Void) -> Bool {
+        defer { reload() }
         do {
             try action()
+            return true
         } catch {
             message = WorkoutMessage.text(for: error)
+            return false
         }
-        reload()
     }
 }
 
@@ -104,6 +149,10 @@ enum WorkoutMessage {
             "Body weight must be more than 0."
         case .invalidRoutineName:
             "Give the routine a name."
+        case .tooManyRoutineItems:
+            "A routine can hold up to \(RoutineRules.maxItems) exercises."
+        case .invalidPlannedSetCount:
+            "Planned sets must be between \(RoutineRules.plannedSetRange.lowerBound) and \(RoutineRules.plannedSetRange.upperBound)."
         case .emptySession:
             "This workout has no exercises, so it can't be saved."
         default:
