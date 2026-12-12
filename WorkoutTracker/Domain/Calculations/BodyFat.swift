@@ -22,6 +22,16 @@ nonisolated enum BodyFatResult: Equatable, Sendable {
     case invalid
 }
 
+/// A body-fat estimate with where its inputs came from (section 6.4).
+nonisolated struct BodyFatEstimate: Equatable, Sendable {
+    /// Nil when the profile has no sex, so no formula can be chosen.
+    var result: BodyFatResult?
+    /// The date of the record each formula input was taken from.
+    var inputDates: [BodyFatInput: Date]
+
+    var isMissingSex: Bool { result == nil }
+}
+
 /// One measurement record's body-fat fields, copied out of storage.
 nonisolated struct BodyMetricSnapshot: Equatable, Sendable {
     var takenAt: Date
@@ -78,6 +88,28 @@ nonisolated enum BodyFat {
         let percent = 495 / density - 450
         guard percent.isFinite else { return .invalid }
         return .percent(UnitConversion.roundedToTenth(percent))
+    }
+
+    /// Section 6.4 for one moment: the inputs from the latest records on or
+    /// before `date`, the date each came from, and the result. Without a sex in
+    /// the profile there is no formula to pick, so `result` is nil.
+    static func estimate(at date: Date, sex: Sex?, records: [BodyMetricSnapshot]) -> BodyFatEstimate {
+        let resolved = resolveInputs(at: date, from: records)
+        guard let sex else {
+            return BodyFatEstimate(result: nil, inputDates: [:])
+        }
+        let used = requiredInputs(for: sex)
+        return BodyFatEstimate(
+            result: navy(sex: sex, inputs: resolved.inputs),
+            inputDates: resolved.dates.filter { used.contains($0.key) }
+        )
+    }
+
+    /// A record shows its own body-fat estimate only if it holds one of the
+    /// circumferences the formula reads. A weight-only record would otherwise
+    /// show a value made entirely of older records.
+    static func showsEstimate(for record: BodyMetricSnapshot) -> Bool {
+        record.neckCm != nil || record.waistCm != nil || record.hipsCm != nil
     }
 
     /// Picks each input from the latest record on or before `date` that has it,

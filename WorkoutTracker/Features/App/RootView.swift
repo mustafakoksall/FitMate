@@ -75,7 +75,7 @@ private struct StackID: Hashable {
 }
 #endif
 
-/// The screen for one section. Calendar, Body and Stats are placeholders for now.
+/// The screen for one section. Stats is a placeholder for now.
 struct SectionView: View {
     var section: AppSection
 
@@ -85,6 +85,10 @@ struct SectionView: View {
             WorkoutHomeView()
         case .library:
             LibraryView()
+        case .body:
+            BodySectionView()
+        case .calendar:
+            CalendarView()
         default:
             PlaceholderView(section: section)
         }
@@ -111,6 +115,8 @@ struct PlaceholderView: View {
         .environment(WorkoutStore.preview)
         .environment(BackupStore.preview)
         .environment(ProfileStore.preview)
+        .environment(BodyStore.preview)
+        .environment(CalendarStore.preview)
         .appliesAppSettings()
         .environment(AppSettings.preview)
 }

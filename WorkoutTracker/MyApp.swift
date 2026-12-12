@@ -14,6 +14,10 @@ import SwiftData
     @State private var settings: AppSettings
     /// The profile in Settings (FR-SE-4).
     @State private var profileStore: ProfileStore
+    /// Body measurements and body fat (FR-BM-*).
+    @State private var bodyStore: BodyStore
+    /// The month calendar (FR-CL-*).
+    @State private var calendarStore: CalendarStore
 
     init() {
         let container: ModelContainer
@@ -41,16 +45,30 @@ import SwiftData
             routines: SwiftDataRoutineRepository(context: context)
         )
         let profileStore = ProfileStore(repository: SwiftDataProfileRepository(context: context))
+        let bodyStore = BodyStore(
+            measurements: SwiftDataMeasurementRepository(context: context),
+            profiles: SwiftDataProfileRepository(context: context),
+            // A newest height recorded in Body is also the profile height (A-2).
+            didChangeHeight: { profileStore.reload() }
+        )
+        let calendarStore = CalendarStore(
+            sessions: SwiftDataSessionRepository(context: context),
+            measurements: SwiftDataMeasurementRepository(context: context)
+        )
         _settings = State(initialValue: settings)
         _exerciseStore = State(initialValue: exerciseStore)
         _workoutStore = State(initialValue: workoutStore)
         _profileStore = State(initialValue: profileStore)
+        _bodyStore = State(initialValue: bodyStore)
+        _calendarStore = State(initialValue: calendarStore)
         _backupStore = State(initialValue: BackupStore(
             repository: SwiftDataBackupRepository(context: context),
             didImport: {
                 exerciseStore.reload()
                 workoutStore.reload()
                 profileStore.reload()
+                bodyStore.reload()
+                calendarStore.reload()
             }
         ))
     }
@@ -62,6 +80,8 @@ import SwiftData
                 .environment(workoutStore)
                 .environment(backupStore)
                 .environment(profileStore)
+                .environment(bodyStore)
+                .environment(calendarStore)
                 .appliesAppSettings()
                 .environment(settings)
                 // Built-in exercise names follow the language (FR-SE-2).

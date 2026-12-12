@@ -32,4 +32,7 @@ enum RepositoryError: Error, Equatable {
     case emptySession
     /// FR-SE-4: a height must be within `ProfileRules.heightRangeCm`.
     case invalidHeight
+    /// FR-BM-1: a measurement record is empty, dated in the future, or has a
+    /// value out of range (see `MeasurementRules.problems`).
+    case invalidMeasurement
 }

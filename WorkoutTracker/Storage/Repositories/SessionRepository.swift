@@ -59,6 +59,9 @@ protocol SessionRepository {
     func lastSessionSets(exerciseID: UUID, before date: Date) throws -> [SetValues]
     /// Every set ever logged for this exercise, for PR checks (FR-WL-8).
     func setRecords(exerciseID: UUID) throws -> [SetRecord]
+    /// Finished sessions that started inside `interval`, oldest first, with
+    /// whether they hold weight and cardio entries (FR-CL-2, FR-CL-3).
+    func calendarItems(in interval: DateInterval) throws -> [CalendarSessionItem]
 }
 
 final class SwiftDataSessionRepository: SessionRepository {
@@ -316,6 +319,26 @@ final class SwiftDataSessionRepository: SessionRepository {
                     weightKg: set.weightKg
                 )
             }
+        }
+    }
+
+    func calendarItems(in interval: DateInterval) throws -> [CalendarSessionItem] {
+        let start = interval.start
+        let end = interval.end
+        let descriptor = FetchDescriptor<Session>(
+            predicate: #Predicate { $0.startedAt >= start && $0.startedAt < end && $0.endedAt != nil },
+            sortBy: [SortDescriptor(\.startedAt)]
+        )
+        return try context.fetch(descriptor).map { session in
+            let types = (session.entries ?? []).compactMap { $0.exercise?.type }
+            return CalendarSessionItem(
+                id: session.id,
+                startedAt: session.startedAt,
+                endedAt: session.endedAt,
+                hasWeight: types.contains { $0.isWeight },
+                hasCardio: types.contains(.cardio),
+                entryCount: session.entries?.count ?? 0
+            )
         }
     }
 

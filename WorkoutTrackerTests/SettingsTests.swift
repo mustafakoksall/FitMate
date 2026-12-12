@@ -171,6 +171,18 @@ struct ContrastTests {
         }
     }
 
+    /// Calendar markers are graphics, so WCAG 1.4.11 asks 3:1 against every background.
+    @Test(arguments: ["MarkerWeight", "MarkerCardio", "MarkerMeasurement"])
+    func markerColourMeetsGraphicsContrast(name: String) throws {
+        for (appearance, backgrounds) in [(NSAppearance.Name.aqua, Self.lightBackgrounds), (.darkAqua, Self.darkBackgrounds)] {
+            let colour = try Self.luminance(named: name, appearance)
+            for background in backgrounds {
+                let ratio = Self.ratio(colour, Self.luminance(hex: background))
+                #expect(ratio >= 3, "\(name) on \(String(background, radix: 16)) in \(appearance.rawValue): \(ratio)")
+            }
+        }
+    }
+
     /// Labels drawn on filled backgrounds: the prominent button and swipe actions.
     @Test(arguments: [("OnAccent", "AccentColor"), ("White", "DangerFill"), ("White", "NeutralFill")])
     func labelMeetsAAOnItsFill(label: String, fill: String) throws {

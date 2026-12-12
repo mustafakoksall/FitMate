@@ -49,6 +49,38 @@
         }
       }
     },
+    "%@ from": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ from"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ölçüm tarihi"
+          }
+        }
+      }
+    },
+    "%@ in": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ inç"
+          }
+        }
+      }
+    },
     "%@ kg": {
       "localizations": {
         "en": {
@@ -77,6 +109,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ lb"
+          }
+        }
+      }
+    },
+    "%@ must be a number.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ must be a number."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bir sayı olmalı."
+          }
+        }
+      }
+    },
+    "%@ must be between %@ and %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ must be between %2$@ and %3$@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@ ile %3$@ arasında olmalı."
           }
         }
       }
@@ -165,6 +229,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld × %@"
+          }
+        }
+      }
+    },
+    "+%lld more": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld more"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld daha"
           }
         }
       }
@@ -347,6 +427,22 @@
         }
       }
     },
+    "Add measurement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add measurement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçüm ekle"
+          }
+        }
+      }
+    },
     "Add set": {
       "localizations": {
         "en": {
@@ -459,6 +555,22 @@
         }
       }
     },
+    "All values in this record are deleted. This cannot be undone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All values in this record are deleted. This cannot be undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kayıttaki tüm değerler silinir. Bu işlem geri alınamaz."
+          }
+        }
+      }
+    },
     "An exercise with this name already exists.": {
       "localizations": {
         "en": {
@@ -471,6 +583,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu adda bir egzersiz zaten var."
+          }
+        }
+      }
+    },
+    "Arm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kol"
           }
         }
       }
@@ -1013,6 +1141,38 @@
         }
       }
     },
+    "Body fat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body fat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağı"
+          }
+        }
+      }
+    },
+    "Body fat needs %@. Add them in a measurement.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body fat needs %@. Add them in a measurement."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağı için %@ gerekli. Bunları bir ölçüme ekleyin."
+          }
+        }
+      }
+    },
     "Body weight": {
       "localizations": {
         "en": {
@@ -1323,6 +1483,22 @@
         }
       }
     },
+    "Calculated, never typed. Missing inputs come from your latest earlier measurements; height from the latest height on or before this date.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculated, never typed. Missing inputs come from your latest earlier measurements; height from the latest height on or before this date."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaplanır, elle girilmez. Eksik değerler en son önceki ölçümlerinizden, boy ise bu tarihte veya öncesindeki en son boy ölçümünden alınır."
+          }
+        }
+      }
+    },
     "Calendar": {
       "localizations": {
         "en": {
@@ -1335,6 +1511,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Takvim"
+          }
+        }
+      }
+    },
+    "Calf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calf"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baldır"
           }
         }
       }
@@ -1421,6 +1613,22 @@
         }
       }
     },
+    "Cardio workout": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio workout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kardiyo antrenmanı"
+          }
+        }
+      }
+    },
     "Check the cardio values: distance and pace must be more than 0, elevation 0 or more.": {
       "localizations": {
         "en": {
@@ -1433,6 +1641,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kardiyo değerlerini kontrol edin: mesafe ve tempo 0’dan büyük, tırmanış 0 veya daha fazla olmalıdır."
+          }
+        }
+      }
+    },
+    "Check the values: each must be in a realistic range, and the date can't be in the future.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the values: each must be in a realistic range, and the date can't be in the future."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değerleri kontrol edin: her biri gerçekçi bir aralıkta olmalı ve tarih gelecekte olamaz."
           }
         }
       }
@@ -1635,6 +1859,22 @@
         }
       }
     },
+    "Date and time": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date and time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarih ve saat"
+          }
+        }
+      }
+    },
     "Delete": {
       "localizations": {
         "en": {
@@ -1667,6 +1907,22 @@
         }
       }
     },
+    "Delete measurement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete measurement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümü sil"
+          }
+        }
+      }
+    },
     "Delete routine": {
       "localizations": {
         "en": {
@@ -1695,6 +1951,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seti sil"
+          }
+        }
+      }
+    },
+    "Delete this measurement?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this measurement?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ölçüm silinsin mi?"
           }
         }
       }
@@ -2365,6 +2637,22 @@
         }
       }
     },
+    "Edit measurement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit measurement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümü düzenle"
+          }
+        }
+      }
+    },
     "Edit set": {
       "localizations": {
         "en": {
@@ -2489,6 +2777,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ekipman"
+          }
+        }
+      }
+    },
+    "Estimate, US Navy method": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimate, US Navy method"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tahmini, ABD Donanması yöntemi"
           }
         }
       }
@@ -2621,6 +2925,38 @@
         }
       }
     },
+    "Fill in at least one value.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in at least one value."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En az bir değer girin."
+          }
+        }
+      }
+    },
+    "Fill in only what you measured. Each record keeps its own date and time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in only what you measured. Each record keeps its own date and time."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca ölçtüklerinizi girin. Her kayıt kendi tarih ve saatini saklar."
+          }
+        }
+      }
+    },
     "Finish": {
       "localizations": {
         "en": {
@@ -2665,6 +3001,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biten antrenmanlar burada görünür."
+          }
+        }
+      }
+    },
+    "Forearm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forearm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ön kol"
           }
         }
       }
@@ -2961,6 +3313,22 @@
         }
       }
     },
+    "Hips": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hips"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalça"
+          }
+        }
+      }
+    },
     "Hours": {
       "localizations": {
         "en": {
@@ -3189,6 +3557,102 @@
         }
       }
     },
+    "Left arm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left arm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol kol"
+          }
+        }
+      }
+    },
+    "Left calf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left calf"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol baldır"
+          }
+        }
+      }
+    },
+    "Left forearm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left forearm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol ön kol"
+          }
+        }
+      }
+    },
+    "Left leg (thigh)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left leg (thigh)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol bacak (uyluk)"
+          }
+        }
+      }
+    },
+    "Left · Right": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left · Right"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol · Sağ"
+          }
+        }
+      }
+    },
+    "Leg (thigh)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg (thigh)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bacak (uyluk)"
+          }
+        }
+      }
+    },
     "Library": {
       "localizations": {
         "en": {
@@ -3217,6 +3681,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Açık"
+          }
+        }
+      }
+    },
+    "Limbs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limbs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kollar ve bacaklar"
           }
         }
       }
@@ -3519,6 +3999,54 @@
         }
       }
     },
+    "Measurement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measurement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçüm"
+          }
+        }
+      }
+    },
+    "Measurement deleted": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measurement deleted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçüm silindi"
+          }
+        }
+      }
+    },
+    "Measurements": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measurements"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçümler"
+          }
+        }
+      }
+    },
     "Metric (kg, km, cm)": {
       "localizations": {
         "en": {
@@ -3631,6 +4159,22 @@
         }
       }
     },
+    "Neck": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neck"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boyun"
+          }
+        }
+      }
+    },
     "Never": {
       "localizations": {
         "en": {
@@ -3679,6 +4223,22 @@
         }
       }
     },
+    "New measurement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New measurement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ölçüm"
+          }
+        }
+      }
+    },
     "New routine": {
       "localizations": {
         "en": {
@@ -3691,6 +4251,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeni rutin"
+          }
+        }
+      }
+    },
+    "Next month": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki ay"
           }
         }
       }
@@ -3803,6 +4379,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kullanılmıyor"
+          }
+        }
+      }
+    },
+    "Nothing logged on this day.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing logged on this day."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gün için kayıt yok."
           }
         }
       }
@@ -3967,6 +4559,22 @@
         }
       }
     },
+    "Previous month": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki ay"
+          }
+        }
+      }
+    },
     "Primary": {
       "localizations": {
         "en": {
@@ -4095,6 +4703,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son kullanılanlar"
+          }
+        }
+      }
+    },
+    "Recorded measurements appear here. Fill in any of them: each record keeps its own date and time.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorded measurements appear here. Fill in any of them: each record keeps its own date and time."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilen ölçümler burada görünür. İstediğinizi girin: her kayıt kendi tarih ve saatini saklar."
           }
         }
       }
@@ -4291,6 +4915,70 @@
         }
       }
     },
+    "Right arm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right arm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ kol"
+          }
+        }
+      }
+    },
+    "Right calf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right calf"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ baldır"
+          }
+        }
+      }
+    },
+    "Right forearm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right forearm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ ön kol"
+          }
+        }
+      }
+    },
+    "Right leg (thigh)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right leg (thigh)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağ bacak (uyluk)"
+          }
+        }
+      }
+    },
     "Routine deleted": {
       "localizations": {
         "en": {
@@ -4469,6 +5157,22 @@
         }
       }
     },
+    "Set your sex in Settings to calculate body fat. It chooses the formula.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set your sex in Settings to calculate body fat. It chooses the formula."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut yağını hesaplamak için Ayarlar’da cinsiyetinizi seçin. Formülü o belirler."
+          }
+        }
+      }
+    },
     "Sets": {
       "localizations": {
         "en": {
@@ -4529,6 +5233,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cinsiyet, vücut yağı formülünü ve vücut haritasını belirler. Boyunuzu değiştirdiğinizde bugünün tarihiyle bir ölçüm olarak da kaydedilir."
+          }
+        }
+      }
+    },
+    "Shoulders": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shoulders"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omuzlar"
           }
         }
       }
@@ -4789,6 +5509,22 @@
         }
       }
     },
+    "The date and time can't be in the future.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The date and time can't be in the future."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarih ve saat gelecekte olamaz."
+          }
+        }
+      }
+    },
     "The end time must be after the start time, and not in the future.": {
       "localizations": {
         "en": {
@@ -4965,6 +5701,22 @@
         }
       }
     },
+    "These measurements can't give a body-fat value. Check that the waist is larger than the neck.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These measurements can't give a body-fat value. Check that the waist is larger than the neck."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ölçümlerle vücut yağı hesaplanamıyor. Belin boyundan büyük olduğunu kontrol edin."
+          }
+        }
+      }
+    },
     "This backup is damaged: some records point to data that is missing.": {
       "localizations": {
         "en": {
@@ -5093,6 +5845,38 @@
         }
       }
     },
+    "Today": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
+        }
+      }
+    },
+    "Torso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gövde"
+          }
+        }
+      }
+    },
     "Traps": {
       "localizations": {
         "en": {
@@ -5189,6 +5973,38 @@
         }
       }
     },
+    "Value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değer"
+          }
+        }
+      }
+    },
+    "Waist": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waist"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bel"
+          }
+        }
+      }
+    },
     "Walking": {
       "localizations": {
         "en": {
@@ -5233,6 +6049,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ağırlık (%@)"
+          }
+        }
+      }
+    },
+    "Weight and cardio workout": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight and cardio workout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağırlık ve kardiyo antrenmanı"
+          }
+        }
+      }
+    },
+    "Weight workout": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight workout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağırlık antrenmanı"
           }
         }
       }
@@ -5361,6 +6209,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "cm"
+          }
+        }
+      }
+    },
+    "estimate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "estimate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tahmini"
           }
         }
       }
