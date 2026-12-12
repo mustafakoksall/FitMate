@@ -30,4 +30,6 @@ enum RepositoryError: Error, Equatable {
     case invalidPlannedSetCount
     /// A session with no exercises is discarded, not finished.
     case emptySession
+    /// FR-SE-4: a height must be within `ProfileRules.heightRangeCm`.
+    case invalidHeight
 }

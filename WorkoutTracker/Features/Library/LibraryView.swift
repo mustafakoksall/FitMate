@@ -20,7 +20,7 @@ struct LibraryView: View {
                         errorMessage = "The change could not be saved."
                     }
                 }
-                .tint(.gray)
+                .tint(.neutralFill)
             }
         }
         .navigationTitle("Library")

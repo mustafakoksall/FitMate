@@ -18,7 +18,7 @@ struct ExerciseEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("Name", text: $draft.name)
+                    TextField("Name", text: $draft.name, prompt: Text("Name").foregroundStyle(.secondaryText))
                 }
                 Section {
                     Picker("Type", selection: typeSelection) {
@@ -39,6 +39,7 @@ struct ExerciseEditorView: View {
                 } footer: {
                     if typeIsLocked {
                         Text("This exercise is used in logged sessions, so its type cannot change.")
+                            .foregroundStyle(.secondaryText)
                     }
                 }
                 if draft.type.isWeight {
@@ -53,9 +54,10 @@ struct ExerciseEditorView: View {
                             }
                         }
                     } header: {
-                        Text("Muscles")
+                        SectionHeader("Muscles")
                     } footer: {
                         Text("Choose at least one primary muscle.")
+                            .foregroundStyle(.secondaryText)
                     }
                 }
                 if !visibleProblems.isEmpty {
@@ -64,7 +66,7 @@ struct ExerciseEditorView: View {
                             Label { Text(message(for: problem)) } icon: {
                                 Image(systemName: "exclamationmark.triangle")
                             }
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.danger)
                         }
                     }
                 }

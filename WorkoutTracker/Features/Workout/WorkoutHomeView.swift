@@ -54,7 +54,7 @@ struct WorkoutHomeView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.borderedProminent)
+                .prominentButton()
                 .listRowSeparator(.hidden)
 
                 Menu {
@@ -90,10 +90,10 @@ struct WorkoutHomeView: View {
                 .listRowSeparator(.hidden)
             }
 
-            Section("Past workouts") {
+            Section(titled: "Past workouts") {
                 if store.finished.isEmpty {
                     Text("Finished workouts appear here.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.secondaryText)
                 }
                 ForEach(store.finished) { session in
                     Button {
@@ -106,6 +106,7 @@ struct WorkoutHomeView: View {
                         Button("Delete", systemImage: "trash", role: .destructive) {
                             sessionToDelete = session
                         }
+                        .tint(.dangerFill)
                     }
                     .contextMenu {
                         Button("Delete", systemImage: "trash", role: .destructive) {
@@ -140,20 +141,22 @@ struct WorkoutHomeView: View {
 struct SessionSummaryRow: View {
     var session: SessionSummary
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(session.startedAt, format: .dateTime.weekday(.wide).day().month().year())
                     .font(.headline)
-                Text(verbatim: "\(String(localized: "\(session.entryCount) exercises")) · \(String(localized: "\(session.setCount) sets"))")
+                Text(verbatim: "\(String(localized: "\(session.entryCount) exercises", in: locale)) · \(String(localized: "\(session.setCount) sets", in: locale))")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.secondaryText)
             }
             Spacer()
             if let end = session.endedAt {
-                Text(DurationParts(totalSeconds: end.timeIntervalSince(session.startedAt)).clockText)
+                Text(verbatim: DurationParts(totalSeconds: end.timeIntervalSince(session.startedAt)).clockText)
                     .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.secondaryText)
             }
         }
         .frame(minHeight: 44)
@@ -165,4 +168,6 @@ struct SessionSummaryRow: View {
     NavigationStack { WorkoutHomeView() }
         .environment(WorkoutStore.preview)
         .environment(ExerciseStore.preview)
+        .appliesAppSettings()
+        .environment(AppSettings.preview)
 }

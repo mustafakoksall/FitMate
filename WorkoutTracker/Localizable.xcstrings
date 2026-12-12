@@ -17,6 +17,22 @@
         }
       }
     },
+    "%@ cm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ cm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ cm"
+          }
+        }
+      }
+    },
     "%@ copy": {
       "localizations": {
         "en": {
@@ -89,6 +105,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld egzersiz"
+          }
+        }
+      }
+    },
+    "%lld ft %@ in": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ft %@ in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ft %@ inç"
           }
         }
       }
@@ -279,6 +311,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aktivite"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle"
           }
         }
       }
@@ -933,6 +981,22 @@
         }
       }
     },
+    "Birth date": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birth date"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğum tarihi"
+          }
+        }
+      }
+    },
     "Body": {
       "localizations": {
         "en": {
@@ -1551,6 +1615,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bisiklet"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koyu"
           }
         }
       }
@@ -2509,6 +2589,38 @@
         }
       }
     },
+    "Feet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fit"
+          }
+        }
+      }
+    },
+    "Female": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Female"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kadın"
+          }
+        }
+      }
+    },
     "Finish": {
       "localizations": {
         "en": {
@@ -2605,6 +2717,22 @@
         }
       }
     },
+    "General": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genel"
+          }
+        }
+      }
+    },
     "Give the routine a name.": {
       "localizations": {
         "en": {
@@ -2689,6 +2817,86 @@
         }
       }
     },
+    "Height": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boy"
+          }
+        }
+      }
+    },
+    "Height must be a number.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height must be a number."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boy bir sayı olmalıdır."
+          }
+        }
+      }
+    },
+    "Height must be between %@ and %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height must be between %@ and %@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boy %@ ile %@ arasında olmalıdır."
+          }
+        }
+      }
+    },
+    "Height must be between %lld and %lld cm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height must be between %lld and %lld cm."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boy %lld ile %lld cm arasında olmalıdır."
+          }
+        }
+      }
+    },
+    "Height: feet must be a whole number, inches a number below 12.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Height: feet must be a whole number, inches a number below 12."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boy: fit tam sayı, inç 12’den küçük bir sayı olmalıdır."
+          }
+        }
+      }
+    },
     "Hidden": {
       "localizations": {
         "en": {
@@ -2769,6 +2977,22 @@
         }
       }
     },
+    "Imperial (lb, mi, ft, in)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imperial (lb, mi, ft, in)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İngiliz (lb, mil, ft, inç)"
+          }
+        }
+      }
+    },
     "Import backup…": {
       "localizations": {
         "en": {
@@ -2781,6 +3005,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yedeği içe aktar…"
+          }
+        }
+      }
+    },
+    "Inches": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inches"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnç"
           }
         }
       }
@@ -2885,6 +3125,22 @@
         }
       }
     },
+    "Language": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
+          }
+        }
+      }
+    },
     "Last backup": {
       "localizations": {
         "en": {
@@ -2945,6 +3201,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kütüphane"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
           }
         }
       }
@@ -3231,6 +3503,38 @@
         }
       }
     },
+    "Male": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Male"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkek"
+          }
+        }
+      }
+    },
+    "Metric (kg, km, cm)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metric (kg, km, cm)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metrik (kg, km, cm)"
+          }
+        }
+      }
+    },
     "Mid back": {
       "localizations": {
         "en": {
@@ -3471,6 +3775,22 @@
         }
       }
     },
+    "Not set": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not set"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belirtilmedi"
+          }
+        }
+      }
+    },
     "Not used": {
       "localizations": {
         "en": {
@@ -3675,6 +3995,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ana kaslar"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
           }
         }
       }
@@ -4165,6 +4501,38 @@
         }
       }
     },
+    "Sex": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sex"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinsiyet"
+          }
+        }
+      }
+    },
+    "Sex chooses the body-fat formula and the body map. Changing your height also records it as a measurement dated today.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sex chooses the body-fat formula and the body map. Changing your height also records it as a measurement dated today."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinsiyet, vücut yağı formülünü ve vücut haritasını belirler. Boyunuzu değiştirdiğinizde bugünün tarihiyle bir ölçüm olarak da kaydedilir."
+          }
+        }
+      }
+    },
     "Show hidden": {
       "localizations": {
         "en": {
@@ -4565,6 +4933,22 @@
         }
       }
     },
+    "Theme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tema"
+          }
+        }
+      }
+    },
     "These exercises are already saved as the routine “%@”.": {
       "localizations": {
         "en": {
@@ -4789,6 +5173,22 @@
         }
       }
     },
+    "Units": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Units"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birimler"
+          }
+        }
+      }
+    },
     "Walking": {
       "localizations": {
         "en": {
@@ -4917,6 +5317,22 @@
         }
       }
     },
+    "Your data is always stored in metric units; switching only changes how values are shown and typed. Some text drawn by the system, such as menus and file windows, changes language the next time you open the app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data is always stored in metric units; switching only changes how values are shown and typed. Some text drawn by the system, such as menus and file windows, changes language the next time you open the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verileriniz her zaman metrik birimlerle saklanır; değiştirmek yalnızca değerlerin nasıl gösterilip girildiğini değiştirir. Menüler ve dosya pencereleri gibi sistemin çizdiği bazı metinler, uygulamayı bir sonraki açışınızda dil değiştirir."
+          }
+        }
+      }
+    },
     "Your last backup is more than 14 days old. Export a new one to keep your data safe.": {
       "localizations": {
         "en": {
@@ -4933,6 +5349,22 @@
         }
       }
     },
+    "cm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cm"
+          }
+        }
+      }
+    },
     "ft": {
       "localizations": {
         "en": {
@@ -4945,6 +5377,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "ft"
+          }
+        }
+      }
+    },
+    "in": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inç"
           }
         }
       }

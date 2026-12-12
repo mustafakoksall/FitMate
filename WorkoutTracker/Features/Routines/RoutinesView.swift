@@ -24,6 +24,7 @@ enum RoutineNameRequest: Identifiable {
 /// reorder, duplicate, delete, and start a workout from one (FR-RT-3).
 struct RoutinesView: View {
     @Environment(WorkoutStore.self) private var store
+    @Environment(\.locale) private var locale
     @State private var openedRoutine: RoutineRoute?
     @State private var nameRequest: RoutineNameRequest?
     @State private var routineToDelete: RoutineSummary?
@@ -35,9 +36,10 @@ struct RoutinesView: View {
                     Label("No routines yet", systemImage: "list.bullet.rectangle")
                 } description: {
                     Text("A routine is a list of exercises you do often. Start a workout from it to skip adding them one by one.")
+                        .foregroundStyle(.secondaryText)
                 } actions: {
                     Button("New routine") { nameRequest = .create }
-                        .buttonStyle(.borderedProminent)
+                        .prominentButton()
                 }
             } else {
                 list
@@ -88,16 +90,17 @@ struct RoutinesView: View {
                     Button("Delete", systemImage: "trash", role: .destructive) {
                         routineToDelete = routine
                     }
+                    .tint(.dangerFill)
                     Button("Duplicate", systemImage: "plus.square.on.square") {
                         nameRequest = .duplicate(routine)
                     }
-                    .tint(.gray)
+                    .tint(.neutralFill)
                 }
                 .swipeActions(edge: .leading) {
                     Button("Start workout", systemImage: "play.fill") {
                         store.startSession(routineID: routine.id)
                     }
-                    .tint(.accentColor)
+                    .tint(.accent)
                     .disabled(routine.itemCount == 0)
                 }
                 .contextMenu {
@@ -135,7 +138,7 @@ struct RoutinesView: View {
         case .duplicate(let routine):
             RoutineNameSheet(
                 title: "Duplicate routine",
-                initialName: String(localized: "\(routine.name) copy"),
+                initialName: String(localized: "\(routine.name) copy", in: locale),
                 actionTitle: "Duplicate"
             ) { name in
                 store.duplicateRoutine(id: routine.id, name: name)
@@ -154,7 +157,7 @@ struct RoutineRow: View {
                 .font(.headline)
             Text("\(routine.itemCount) exercises")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.secondaryText)
         }
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .contentShape(Rectangle())

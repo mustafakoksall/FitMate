@@ -198,18 +198,20 @@ struct ExerciseLibraryTests {
     }
 
     @Test func builtInNamesAreTranslatedAndEnglishStaysSearchable() throws {
-        let path = try #require(Bundle.main.path(forResource: "tr", ofType: "lproj"))
-        let turkish = try #require(Bundle(path: path))
+        let turkish = Locale(identifier: "tr")
 
         var pushUp = summary("Push Up", .bodyweight, .bodyweight)
         pushUp.isBuiltIn = true
-        let shown = pushUp.localized(bundle: turkish)
+        let shown = pushUp.localized(in: turkish)
         #expect(shown.name == "Şınav")
         #expect(shown.alternateNames == ["Push Up"])
 
         // Custom names are shown exactly as typed, even if a translation exists.
-        let custom = summary("Push Up", .bodyweight, .bodyweight).localized(bundle: turkish)
+        let custom = summary("Push Up", .bodyweight, .bodyweight).localized(in: turkish)
         #expect(custom.name == "Push Up")
+
+        // English is shown in English, whatever the device's language is (FR-SE-2).
+        #expect(pushUp.localized(in: Locale(identifier: "en")).name == "Push Up")
 
         for search in ["şınav", "push"] {
             let found = ExerciseLibrary.content([shown], query: ExerciseQuery(searchText: search), recentIDs: []).all

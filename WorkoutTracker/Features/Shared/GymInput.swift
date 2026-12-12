@@ -36,7 +36,8 @@ struct GymNumberField: View {
 
     var body: some View {
         // The prompt is the hint (or empty); the field's name is shown beside it.
-        TextField(title, text: $text, prompt: Text(verbatim: prompt ?? ""))
+        // The hint is real information (NFR-5), so it gets readable text, not the pale placeholder grey (NFR-9).
+        TextField(title, text: $text, prompt: Text(verbatim: prompt ?? "").foregroundStyle(.secondaryText))
             .labelsHidden()
             .numberKeypad(keypad)
             .multilineTextAlignment(.center)

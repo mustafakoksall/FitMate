@@ -11,6 +11,7 @@ struct FinishSheet: View {
     var onFinish: (String?) -> Bool
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var savesRoutine = false
     @State private var routineName = ""
 
@@ -25,20 +26,21 @@ struct FinishSheet: View {
                         TimelineView(.periodic(from: .now, by: 1)) { context in
                             Text(verbatim: DurationParts(totalSeconds: SessionClock.elapsed(since: detail.startedAt, now: context.date)).clockText)
                                 .monospacedDigit()
+                                .foregroundStyle(.secondaryText)
                         }
                     }
-                    LabeledContent("Exercises") { Text(verbatim: "\(detail.entries.count)") }
-                    LabeledContent("Sets") { Text(verbatim: "\(detail.setCount)") }
+                    LabeledContent("Exercises") { Text(verbatim: "\(detail.entries.count)").foregroundStyle(.secondaryText) }
+                    LabeledContent("Sets") { Text(verbatim: "\(detail.setCount)").foregroundStyle(.secondaryText) }
                 }
 
                 if !missingDistance.isEmpty {
                     Section {
                         Label {
-                            Text("Add the distance for \(missingDistance.map(name).formatted(.list(type: .and))) before finishing.")
+                            Text("Add the distance for \(missingDistance.map(name).formatted(.list(type: .and).locale(locale))) before finishing.")
                         } icon: {
                             Image(systemName: "exclamationmark.triangle.fill")
                         }
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.danger)
                     }
                 }
 
@@ -55,10 +57,11 @@ struct FinishSheet: View {
                         Toggle("Save as routine", isOn: $savesRoutine)
                             .frame(minHeight: 44)
                         if savesRoutine {
-                            TextField("Routine name", text: $routineName)
+                            TextField("Routine name", text: $routineName, prompt: Text("Routine name").foregroundStyle(.secondaryText))
                         }
                     } footer: {
                         Text("Optional. The workout is saved either way.")
+                            .foregroundStyle(.secondaryText)
                     }
                 }
             }
@@ -121,6 +124,7 @@ struct BodyWeightSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.unitSystem) private var units
+    @Environment(\.locale) private var locale
     @State private var weightText = ""
     @State private var showsProblem = false
 
@@ -132,13 +136,13 @@ struct BodyWeightSheet: View {
                     LabeledContent {
                         HStack {
                             GymNumberField(title: "Body weight", text: $weightText, keypad: .decimal, width: 96)
-                            Text(verbatim: UnitText.weightSymbol(units)).foregroundStyle(.secondary)
+                            Text(verbatim: UnitText.weightSymbol(units, locale: locale)).foregroundStyle(.secondaryText)
                         }
                     } label: {
                         Text("Body weight")
                     }
                     if showsProblem {
-                        Text("Body weight must be more than 0.").foregroundStyle(.red)
+                        Text("Body weight must be more than 0.").foregroundStyle(.danger)
                     }
                 }
             }
@@ -185,7 +189,7 @@ struct PastSessionSheet: View {
                 DatePicker("Start", selection: $start, in: ...Date.now)
                 DatePicker("End", selection: $end, in: ...Date.now)
                 if problem == .endNotAfterStart {
-                    Text("The end time must be after the start time.").foregroundStyle(.red)
+                    Text("The end time must be after the start time.").foregroundStyle(.danger)
                 }
             }
             .navigationTitle("Log past workout")
@@ -267,7 +271,7 @@ struct RoutineNameSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Routine name", text: $name)
+                TextField("Routine name", text: $name, prompt: Text("Routine name").foregroundStyle(.secondaryText))
                     .focused($isFocused)
                     .onSubmit(save)
             }

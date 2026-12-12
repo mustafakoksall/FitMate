@@ -12,16 +12,26 @@ final class ExerciseStore {
     private(set) var recentIDs: [UUID] = []
 
     @ObservationIgnored private let repository: any ExerciseRepository
+    /// The app's language, for built-in exercise names (FR-SE-2).
+    @ObservationIgnored private var locale: Locale
 
-    init(repository: any ExerciseRepository) {
+    init(repository: any ExerciseRepository, locale: Locale) {
         self.repository = repository
+        self.locale = locale
+        reload()
+    }
+
+    /// The language changed in Settings: translate the built-in names again.
+    func setLocale(_ newLocale: Locale) {
+        guard newLocale != locale else { return }
+        locale = newLocale
         reload()
     }
 
     /// Reads everything again, e.g. when a list appears after a session was logged.
     func reload() {
         do {
-            exercises = try repository.summaries(includeHidden: true).map { $0.localized() }
+            exercises = try repository.summaries(includeHidden: true).map { $0.localized(in: locale) }
             recentIDs = try repository.recentExerciseIDs(limit: ExerciseLibrary.recentLimit)
         } catch {
             // Reading an on-device store only fails if the database is broken;
@@ -69,5 +79,5 @@ final class ExerciseStore {
 
 extension ExerciseStore {
     /// A store over in-memory sample data, for previews.
-    static var preview: ExerciseStore { ExerciseStore(repository: PreviewData.exerciseRepository) }
+    static var preview: ExerciseStore { ExerciseStore(repository: PreviewData.exerciseRepository, locale: Locale(identifier: "en")) }
 }

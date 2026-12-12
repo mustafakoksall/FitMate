@@ -8,8 +8,12 @@ import SwiftData
     @State private var exerciseStore: ExerciseStore
     /// Workout tab state: the running session and past sessions.
     @State private var workoutStore: WorkoutStore
-    /// Settings backup state; an import reloads the other two stores.
+    /// Settings backup state; an import reloads the other stores.
     @State private var backupStore: BackupStore
+    /// Units, language and theme (FR-SE-1 to FR-SE-3).
+    @State private var settings: AppSettings
+    /// The profile in Settings (FR-SE-4).
+    @State private var profileStore: ProfileStore
 
     init() {
         let container: ModelContainer
@@ -26,21 +30,27 @@ import SwiftData
         }
         self.container = container
         let context = container.mainContext
+        let settings = AppSettings()
         let exerciseStore = ExerciseStore(
-            repository: SwiftDataExerciseRepository(context: context)
+            repository: SwiftDataExerciseRepository(context: context),
+            locale: settings.locale
         )
         let workoutStore = WorkoutStore(
             sessions: SwiftDataSessionRepository(context: context),
             measurements: SwiftDataMeasurementRepository(context: context),
             routines: SwiftDataRoutineRepository(context: context)
         )
+        let profileStore = ProfileStore(repository: SwiftDataProfileRepository(context: context))
+        _settings = State(initialValue: settings)
         _exerciseStore = State(initialValue: exerciseStore)
         _workoutStore = State(initialValue: workoutStore)
+        _profileStore = State(initialValue: profileStore)
         _backupStore = State(initialValue: BackupStore(
             repository: SwiftDataBackupRepository(context: context),
             didImport: {
                 exerciseStore.reload()
                 workoutStore.reload()
+                profileStore.reload()
             }
         ))
     }
@@ -51,6 +61,11 @@ import SwiftData
                 .environment(exerciseStore)
                 .environment(workoutStore)
                 .environment(backupStore)
+                .environment(profileStore)
+                .appliesAppSettings()
+                .environment(settings)
+                // Built-in exercise names follow the language (FR-SE-2).
+                .onChange(of: settings.language) { exerciseStore.setLocale(settings.locale) }
         }
         .modelContainer(container)
 
@@ -58,7 +73,12 @@ import SwiftData
         // The standard Mac Settings window (⌘,).
         Settings {
             SettingsView()
+                // Redraw the window title in a newly chosen language.
+                .id(settings.language)
                 .environment(backupStore)
+                .environment(profileStore)
+                .appliesAppSettings()
+                .environment(settings)
         }
         #endif
     }

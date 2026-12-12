@@ -12,6 +12,7 @@ struct CardioEntryRows: View {
     private enum Field: Hashable { case hours, minutes, seconds, distance, paceMinutes, paceSeconds, speed, elevation }
 
     @Environment(\.unitSystem) private var units
+    @Environment(\.locale) private var locale
     @FocusState private var focus: Field?
     @State private var hours = ""
     @State private var minutes = ""
@@ -36,13 +37,13 @@ struct CardioEntryRows: View {
                 HStack {
                     GymNumberField(title: "Distance", text: $distance, keypad: .decimal, width: 96)
                         .focused($focus, equals: .distance)
-                    Text(verbatim: UnitText.distanceSymbol(distanceUnit)).foregroundStyle(.secondary)
+                    Text(verbatim: UnitText.distanceSymbol(distanceUnit, locale: locale)).foregroundStyle(.secondaryText)
                 }
             }
             if entry.isMissingDistance {
                 Label("Distance required", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.danger)
             }
 
             LabeledContent("Pace") {
@@ -57,7 +58,7 @@ struct CardioEntryRows: View {
                         GymNumberField(title: "Seconds", text: $paceSeconds, keypad: .whole, width: 56)
                             .focused($focus, equals: .paceSeconds)
                     }
-                    Text(verbatim: UnitText.paceSymbol(paceStyle)).foregroundStyle(.secondary)
+                    Text(verbatim: UnitText.paceSymbol(paceStyle, locale: locale)).foregroundStyle(.secondaryText)
                 }
             }
 
@@ -65,12 +66,12 @@ struct CardioEntryRows: View {
                 HStack {
                     GymNumberField(title: "Elevation gain", text: $elevation, keypad: .decimal, width: 84)
                         .focused($focus, equals: .elevation)
-                    Text(verbatim: UnitText.elevationSymbol(elevationUnit)).foregroundStyle(.secondary)
+                    Text(verbatim: UnitText.elevationSymbol(elevationUnit, locale: locale)).foregroundStyle(.secondaryText)
                 }
             }
 
             if let problem {
-                Text(problem).font(.footnote).foregroundStyle(.red)
+                Text(problem).font(.footnote).foregroundStyle(.danger)
             }
         }
         .onAppear(perform: loadFields)
@@ -115,7 +116,7 @@ struct CardioEntryRows: View {
                     Label("Stop stopwatch", systemImage: "stop.circle.fill")
                         .labelStyle(.iconOnly)
                         .font(.title)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.danger)
                         .gymTapTarget()
                 }
                 .buttonStyle(.borderless)
@@ -161,12 +162,12 @@ struct CardioEntryRows: View {
             hours = ""; minutes = ""; seconds = ""
         }
         distance = cardio.distanceKm.map {
-            UnitText.number(DisplayUnits.displayDistance(km: $0, distanceUnit), fractionDigits: UnitText.distanceFractionDigits(distanceUnit))
+            UnitText.number(DisplayUnits.displayDistance(km: $0, distanceUnit), fractionDigits: UnitText.distanceFractionDigits(distanceUnit), locale: locale)
         } ?? ""
         paceMinutes = ""; paceSeconds = ""; speed = ""
         if let pace = cardio.paceSecondsPerKm, let value = DisplayUnits.displayPace(secondsPerKm: pace, paceStyle) {
             if paceStyle.isSpeed {
-                speed = UnitText.number(value)
+                speed = UnitText.number(value, locale: locale)
             } else {
                 let parts = DurationParts(totalSeconds: value.rounded())
                 paceMinutes = "\(parts.hours * 60 + parts.minutes)"
@@ -174,7 +175,7 @@ struct CardioEntryRows: View {
             }
         }
         elevation = cardio.elevationGainM.map {
-            UnitText.number(DisplayUnits.displayElevation(metres: $0, elevationUnit), fractionDigits: 0)
+            UnitText.number(DisplayUnits.displayElevation(metres: $0, elevationUnit), fractionDigits: 0, locale: locale)
         } ?? ""
     }
 

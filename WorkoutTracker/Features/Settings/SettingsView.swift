@@ -1,11 +1,13 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Settings (FR-SE-*). Backup is built (FR-SE-5 to FR-SE-7); units, language,
-/// theme and profile are added in a later step.
+/// Settings (FR-SE-1 to FR-SE-7): units, language, theme, profile and backup.
+/// Every change is saved at once.
 struct SettingsView: View {
     var body: some View {
         Form {
+            GeneralSection()
+            ProfileSection()
             BackupSection()
         }
         .formStyle(.grouped)
@@ -14,6 +16,173 @@ struct SettingsView: View {
         .frame(width: 460)
         .fixedSize(horizontal: false, vertical: true)
         #endif
+    }
+}
+
+/// Units, language and theme (FR-SE-1 to FR-SE-3).
+struct GeneralSection: View {
+    @Environment(AppSettings.self) private var settings
+
+    var body: some View {
+        @Bindable var settings = settings
+
+        Section {
+            Picker("Units", selection: $settings.units) {
+                ForEach(UnitSystem.allCases, id: \.self) { Text($0.label).tag($0) }
+            }
+            Picker("Language", selection: $settings.language) {
+                ForEach(AppLanguage.allCases, id: \.self) { Text(verbatim: $0.nativeName).tag($0) }
+            }
+            Picker("Theme", selection: Binding(
+                get: { settings.theme ?? .light },
+                set: { settings.setTheme($0) }
+            )) {
+                ForEach(AppTheme.allCases, id: \.self) { Text($0.label).tag($0) }
+            }
+        } header: {
+            SectionHeader("General")
+        } footer: {
+            Text("Your data is always stored in metric units; switching only changes how values are shown and typed. Some text drawn by the system, such as menus and file windows, changes language the next time you open the app.")
+                .foregroundStyle(.secondaryText)
+        }
+    }
+}
+
+/// Height, birth date and sex (FR-SE-4). A new height is also saved as a dated
+/// height measurement, so past body-fat values keep the height that was true then.
+struct ProfileSection: View {
+    @Environment(ProfileStore.self) private var store
+    @Environment(\.unitSystem) private var units
+    @Environment(\.locale) private var locale
+
+    private enum Field: Hashable { case centimetres, feet, inches }
+
+    @FocusState private var focus: Field?
+    @State private var centimetres = ""
+    @State private var feet = ""
+    @State private var inches = ""
+    /// The fields as last filled from storage. Unchanged fields keep the stored,
+    /// unrounded height (section 6.5).
+    @State private var shown: [String] = []
+    @State private var problem: LocalizedStringResource?
+
+    var body: some View {
+        @Bindable var store = store
+
+        Section {
+            LabeledContent("Height") {
+                HStack(spacing: 4) {
+                    switch units {
+                    case .metric:
+                        GymNumberField(title: "Height", text: $centimetres, keypad: .decimal, width: 88)
+                            .focused($focus, equals: .centimetres)
+                        Text(verbatim: UnitText.lengthSymbol(.centimetres, locale: locale))
+                            .foregroundStyle(.secondaryText)
+                    case .imperial:
+                        GymNumberField(title: "Feet", text: $feet, keypad: .whole, width: 56)
+                            .focused($focus, equals: .feet)
+                        Text("ft").foregroundStyle(.secondaryText)
+                        GymNumberField(title: "Inches", text: $inches, keypad: .decimal, width: 72)
+                            .focused($focus, equals: .inches)
+                        Text("in").foregroundStyle(.secondaryText)
+                    }
+                }
+            }
+            // On this row only: modifiers on a whole Section are copied onto every row.
+            .onAppear(perform: loadFields)
+            .onChange(of: units) { loadFields() }
+            .onChange(of: store.values) { if focus == nil { loadFields() } }
+            .onChange(of: focus) { old, _ in if old != nil { commitHeight() } }
+            .onSubmit(commitHeight)
+            #if os(iOS)
+            .toolbar {
+                // The number pad has no Return key: this ends editing, which saves the height.
+                if focus != nil {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        Spacer()
+                        Button("Done") { focus = nil }
+                    }
+                }
+            }
+            #endif
+            .alert(
+                "Something went wrong",
+                isPresented: Binding(get: { store.message != nil }, set: { if !$0 { store.message = nil } })
+            ) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                if let message = store.message { Text(message) }
+            }
+            if let problem {
+                Text(problem).font(.footnote).foregroundStyle(.danger)
+            }
+
+            if let birthDate = store.values.birthDate {
+                DatePicker("Birth date", selection: Binding(
+                    get: { birthDate },
+                    set: { store.setBirthDate($0) }
+                ), in: ProfileRules.birthDateRange(now: .now), displayedComponents: .date)
+            } else {
+                LabeledContent("Birth date") {
+                    Button("Add") { store.setBirthDate(Self.defaultBirthDate) }
+                }
+            }
+
+            Picker("Sex", selection: Binding(
+                get: { store.values.sex },
+                set: { store.setSex($0) }
+            )) {
+                Text("Not set").tag(Sex?.none)
+                ForEach(Sex.allCases, id: \.self) { Text($0.label).tag(Sex?.some($0)) }
+            }
+        } header: {
+            SectionHeader("Profile")
+        } footer: {
+            Text("Sex chooses the body-fat formula and the body map. Changing your height also records it as a measurement dated today.")
+                .foregroundStyle(.secondaryText)
+        }
+    }
+
+    /// Thirty years ago: a starting point for the date picker.
+    private static var defaultBirthDate: Date {
+        Calendar(identifier: .gregorian).date(byAdding: .year, value: -30, to: .now) ?? .now
+    }
+
+    private var fields: [String] { [centimetres, feet, inches] }
+
+    private func loadFields() {
+        problem = nil
+        if let cm = store.values.heightCm {
+            centimetres = UnitText.tenths(cm, locale: locale)
+            let parts = FeetAndInches(centimetres: cm)
+            feet = "\(parts.feet)"
+            inches = UnitText.tenths(parts.inches, locale: locale)
+        } else {
+            centimetres = ""; feet = ""; inches = ""
+        }
+        shown = fields
+    }
+
+    private func commitHeight() {
+        guard fields != shown else { return }
+        let parsed = units == .metric
+            ? ProfileRules.height(centimetresText: centimetres)
+            : ProfileRules.height(feetText: feet, inchesText: inches)
+        switch parsed {
+        case .success(let cm):
+            problem = nil
+            if store.setHeight(cm: cm) { loadFields() }
+        case .failure(.notNumber):
+            if units == .metric {
+                problem = "Height must be a number."
+            } else {
+                problem = "Height: feet must be a whole number, inches a number below 12."
+            }
+        case .failure(.outOfRange):
+            let low = UnitText.height(cm: ProfileRules.heightRangeCm.lowerBound, units, locale: locale)
+            let high = UnitText.height(cm: ProfileRules.heightRangeCm.upperBound, units, locale: locale)
+            problem = "Height must be between \(low) and \(high)."
+        }
     }
 }
 
@@ -34,8 +203,9 @@ struct BackupSection: View {
             LabeledContent("Last backup") {
                 if let date = store.lastBackupAt {
                     Text(date, format: .dateTime.day().month(.wide).year())
+                        .foregroundStyle(.secondaryText)
                 } else {
-                    Text("Never")
+                    Text("Never").foregroundStyle(.secondaryText)
                 }
             }
             if store.isReminderDue() {
@@ -46,7 +216,7 @@ struct BackupSection: View {
                         Text("Your last backup is more than 14 days old. Export a new one to keep your data safe.")
                     }
                 } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.warning)
                 }
             }
             Button("Export backup…", systemImage: "square.and.arrow.up") {
@@ -56,9 +226,10 @@ struct BackupSection: View {
                 isImporting = true
             }
         } header: {
-            Text("Backup")
+            SectionHeader("Backup")
         } footer: {
             Text("A backup is one JSON file with all your data. Keep it somewhere safe, such as iCloud Drive, or use it to move your data to another device.")
+                .foregroundStyle(.secondaryText)
         }
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.json]) { result in
             switch result {
@@ -75,9 +246,10 @@ struct BackupSection: View {
                 startExport(.measurementsCSV)
             }
         } header: {
-            Text("Spreadsheet export")
+            SectionHeader("Spreadsheet export")
         } footer: {
             Text("CSV files open in Numbers, Excel and other spreadsheet apps. They can't be imported back; use a backup for that.")
+                .foregroundStyle(.secondaryText)
         }
         // One exporter for all three files: SwiftUI shows only one per view.
         .fileExporter(
@@ -122,4 +294,7 @@ struct BackupSection: View {
 #Preview {
     SettingsView()
         .environment(BackupStore.preview)
+        .environment(ProfileStore.preview)
+        .appliesAppSettings()
+        .environment(AppSettings.preview)
 }

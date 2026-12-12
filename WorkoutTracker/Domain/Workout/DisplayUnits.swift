@@ -2,7 +2,7 @@ import Foundation
 
 // Domain layer: pure Swift. Which unit a value is shown and typed in, and the
 // conversion to and from the stored metric value (FR-SE-1, FR-CA-4, section 6.5).
-// Only metric is offered until Settings exists; imperial is ready for it.
+// The user picks metric or imperial in Settings.
 
 /// The units the user sees. Data is always stored in metric.
 nonisolated enum UnitSystem: String, CaseIterable, Codable, Sendable {
@@ -13,6 +13,31 @@ nonisolated enum UnitSystem: String, CaseIterable, Codable, Sendable {
 nonisolated enum WeightUnit: Sendable { case kilograms, pounds }
 nonisolated enum DistanceUnit: Sendable { case kilometres, miles, metres }
 nonisolated enum ElevationUnit: Sendable { case metres, feet }
+/// Circumferences and height.
+nonisolated enum LengthUnit: Sendable { case centimetres, inches }
+
+/// A height in imperial units, e.g. 5 ft 10.9 in. Inches are rounded to 0.1
+/// first and then split, so 5 ft 11.96 in becomes 6 ft 0 in, never 5 ft 12 in.
+nonisolated struct FeetAndInches: Equatable, Sendable {
+    var feet: Int
+    var inches: Double
+
+    init(feet: Int, inches: Double) {
+        self.feet = feet
+        self.inches = inches
+    }
+
+    init(centimetres: Double) {
+        let totalInches = UnitConversion.roundedToTenth(UnitConversion.cmToInches(centimetres))
+        let wholeFeet = Int((totalInches / 12).rounded(.down))
+        feet = wholeFeet
+        inches = UnitConversion.roundedToTenth(totalInches - Double(wholeFeet) * 12)
+    }
+
+    var centimetres: Double {
+        UnitConversion.inchesToCm(Double(feet) * 12 + inches)
+    }
+}
 
 /// FR-CA-4: how pace is shown for each activity.
 nonisolated enum PaceStyle: Sendable {
@@ -67,6 +92,20 @@ nonisolated enum DisplayUnits {
         case .miles: UnitConversion.milesToKm(value)
         case .metres: value / 1000
         }
+    }
+
+    // MARK: Length (circumferences, height)
+
+    static func lengthUnit(_ system: UnitSystem) -> LengthUnit {
+        system == .metric ? .centimetres : .inches
+    }
+
+    static func displayLength(cm: Double, _ unit: LengthUnit) -> Double {
+        unit == .centimetres ? cm : UnitConversion.cmToInches(cm)
+    }
+
+    static func centimetres(fromDisplay value: Double, _ unit: LengthUnit) -> Double {
+        unit == .centimetres ? value : UnitConversion.inchesToCm(value)
     }
 
     // MARK: Elevation

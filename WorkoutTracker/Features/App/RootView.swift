@@ -3,6 +3,8 @@ import SwiftUI
 /// The app shell. iPhone: a tab bar, with Settings behind a gear button.
 /// Mac: a sidebar; Settings is the standard Settings window (see MyApp).
 struct RootView: View {
+    @Environment(AppSettings.self) private var settings
+
     #if os(iOS)
     @State private var selection: AppSection = .workout
     @State private var isShowingSettings = false
@@ -21,6 +23,9 @@ struct RootView: View {
                                 }
                             }
                     }
+                    // Navigation bars keep a title they already drew; a fresh stack
+                    // per language redraws them in the new one (FR-SE-2).
+                    .id(settings.language)
                 } label: {
                     Label { Text(section.title) } icon: { Image(systemName: section.systemImage) }
                 }
@@ -35,6 +40,9 @@ struct RootView: View {
                         }
                     }
             }
+            .id(settings.language)
+            // A sheet is its own presentation: give it the theme and language too.
+            .appliesAppSettings()
         }
     }
     #else
@@ -52,12 +60,20 @@ struct RootView: View {
             NavigationStack {
                 SectionView(section: selection ?? .workout)
             }
-            // A fresh stack per section, so Library's pushed screens don't leak into others.
-            .id(selection)
+            // A fresh stack per section, so Library's pushed screens don't leak into
+            // others, and per language, so titles are redrawn in it (FR-SE-2).
+            .id(StackID(section: selection, language: settings.language))
         }
     }
     #endif
 }
+
+#if os(macOS)
+private struct StackID: Hashable {
+    var section: AppSection?
+    var language: AppLanguage
+}
+#endif
 
 /// The screen for one section. Calendar, Body and Stats are placeholders for now.
 struct SectionView: View {
@@ -83,6 +99,7 @@ struct PlaceholderView: View {
             Label { Text(section.title) } icon: { Image(systemName: section.systemImage) }
         } description: {
             Text("Coming soon.")
+                .foregroundStyle(.secondaryText)
         }
         .navigationTitle(Text(section.title))
     }
@@ -93,4 +110,7 @@ struct PlaceholderView: View {
         .environment(ExerciseStore.preview)
         .environment(WorkoutStore.preview)
         .environment(BackupStore.preview)
+        .environment(ProfileStore.preview)
+        .appliesAppSettings()
+        .environment(AppSettings.preview)
 }

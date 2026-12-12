@@ -22,20 +22,20 @@ struct ExerciseDetailView: View {
     private func form(_ exercise: ExerciseSummary) -> some View {
         Form {
             Section {
-                LabeledContent("Type") { Text(exercise.type.label) }
-                LabeledContent("Equipment") { Text(exercise.equipment.label) }
+                LabeledContent("Type") { Text(exercise.type.label).foregroundStyle(.secondaryText) }
+                LabeledContent("Equipment") { Text(exercise.equipment.label).foregroundStyle(.secondaryText) }
                 if let activity = exercise.cardioActivity {
-                    LabeledContent("Activity") { Text(activity.label) }
+                    LabeledContent("Activity") { Text(activity.label).foregroundStyle(.secondaryText) }
                 }
             }
             if exercise.type.isWeight {
-                Section("Primary muscles") { muscleList(exercise.primaryMuscles) }
-                Section("Secondary muscles") { muscleList(exercise.secondaryMuscles) }
+                Section(titled: "Primary muscles") { muscleList(exercise.primaryMuscles) }
+                Section(titled: "Secondary muscles") { muscleList(exercise.secondaryMuscles) }
             } else {
                 Section {
                     // FR-EX-7
                     Text("Cardio exercises work no muscle group in the app.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.secondaryText)
                 }
             }
             Section {
@@ -51,6 +51,7 @@ struct ExerciseDetailView: View {
                 }
             } footer: {
                 Text(footer(for: exercise))
+                    .foregroundStyle(.secondaryText)
             }
         }
         .formStyle(.grouped)
@@ -90,7 +91,7 @@ struct ExerciseDetailView: View {
     @ViewBuilder
     private func muscleList(_ muscles: [MuscleRegion]) -> some View {
         if muscles.isEmpty {
-            Text("None").foregroundStyle(.secondary)
+            Text("None").foregroundStyle(.secondaryText)
         } else {
             ForEach(muscles, id: \.self) { Text($0.label) }
         }

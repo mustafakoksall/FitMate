@@ -170,7 +170,7 @@ private struct SessionContent: View {
         if detail.isRunning {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Finish") { finishTapped() }
-                    .buttonStyle(.borderedProminent)
+                    .prominentButton()
             }
         }
         ToolbarItem(placement: .primaryAction) {
@@ -224,9 +224,9 @@ private struct SessionHeader: View {
                         .font(.system(size: 48, weight: .semibold, design: .rounded).monospacedDigit())
                         .contentTransition(.numericText())
                 }
-                Text("Started at \(detail.startedAt.formatted(date: .omitted, time: .shortened))")
+                Text("Started at \(detail.startedAt, format: .dateTime.hour().minute())")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.secondaryText)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
@@ -243,6 +243,7 @@ private struct SessionHeader: View {
             LabeledContent("Duration") {
                 Text(verbatim: DurationParts(totalSeconds: end.timeIntervalSince(detail.startedAt)).clockText)
                     .monospacedDigit()
+                    .foregroundStyle(.secondaryText)
             }
         }
     }
@@ -257,7 +258,9 @@ private struct EntryHeader: View {
         HStack {
             Text(verbatim: name)
                 .font(.headline)
-                .foregroundStyle(.primary)
+                // A fixed colour: `.primary` inside a section header is dimmed by the
+                // system to about 4.3:1 on the light background, below AA (NFR-9).
+                .foregroundStyle(Color.primary)
                 .textCase(nil)
             Spacer()
             Menu {

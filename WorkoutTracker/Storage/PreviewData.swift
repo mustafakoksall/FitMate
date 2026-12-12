@@ -41,6 +41,10 @@ enum PreviewData {
         SwiftDataRoutineRepository(context: container.mainContext)
     }
 
+    static var profileRepository: any ProfileRepository {
+        SwiftDataProfileRepository(context: container.mainContext)
+    }
+
     static var backupRepository: any BackupRepository {
         SwiftDataBackupRepository(context: container.mainContext)
     }

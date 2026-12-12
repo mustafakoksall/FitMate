@@ -38,7 +38,7 @@ private struct RoutineEditorContent: View {
             Section {
                 if detail.items.isEmpty {
                     Text("Add the exercises for this routine. You can plan how many sets to do for each.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.secondaryText)
                 }
                 ForEach(detail.items) { item in
                     RoutineItemRow(
@@ -50,6 +50,7 @@ private struct RoutineEditorContent: View {
                         Button("Remove exercise", systemImage: "trash", role: .destructive) {
                             editor.deleteItem(id: item.id)
                         }
+                        .tint(.dangerFill)
                     }
                     .contextMenu {
                         Button("Remove exercise", systemImage: "trash", role: .destructive) {
@@ -65,6 +66,7 @@ private struct RoutineEditorContent: View {
             } footer: {
                 if detail.items.count > 1 {
                     Text("Drag exercises to change their order.")
+                        .foregroundStyle(.secondaryText)
                 }
             }
 

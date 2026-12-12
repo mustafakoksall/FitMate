@@ -21,12 +21,12 @@ struct ExerciseList<Row: View>: View {
                     row(exercise)
                 }
             } else {
-                Section("Recent") {
+                Section(titled: "Recent") {
                     ForEach(content.recent) { exercise in
                         row(exercise)
                     }
                 }
-                Section("All exercises") {
+                Section(titled: "All exercises") {
                     ForEach(content.all) { exercise in
                         row(exercise)
                     }
@@ -37,7 +37,7 @@ struct ExerciseList<Row: View>: View {
             if content.all.isEmpty {
                 if query.searchText.isEmpty {
                     ContentUnavailableView("No exercises", systemImage: "dumbbell",
-                                           description: Text("No exercise matches these filters."))
+                                           description: Text("No exercise matches these filters.").foregroundStyle(.secondaryText))
                 } else {
                     ContentUnavailableView.search(text: query.searchText)
                 }
@@ -55,18 +55,20 @@ struct ExerciseList<Row: View>: View {
 struct ExerciseRow: View {
     var exercise: ExerciseSummary
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(exercise.name)
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.secondaryText)
             }
             Spacer()
             if exercise.isHidden {
                 Image(systemName: "eye.slash")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.secondaryText)
                     .accessibilityLabel(Text("Hidden"))
             }
         }
@@ -78,15 +80,15 @@ struct ExerciseRow: View {
         var parts: [String] = []
         // Cardio exercises mostly use "Other" equipment; showing it adds nothing.
         if !(exercise.type == .cardio && exercise.equipment == .other) {
-            parts.append(String(localized: exercise.equipment.label))
+            parts.append(String(localized: exercise.equipment.label, in: locale))
         }
-        if let activity = exercise.cardioActivity, String(localized: activity.label) != exercise.name {
-            parts.append(String(localized: activity.label))
+        if let activity = exercise.cardioActivity, String(localized: activity.label, in: locale) != exercise.name {
+            parts.append(String(localized: activity.label, in: locale))
         } else if exercise.type == .cardio {
-            parts.append(String(localized: ExerciseType.cardio.label))
+            parts.append(String(localized: ExerciseType.cardio.label, in: locale))
         }
-        parts += exercise.primaryMuscles.map { String(localized: $0.label) }
-        return parts.formatted(.list(type: .and, width: .narrow))
+        parts += exercise.primaryMuscles.map { String(localized: $0.label, in: locale) }
+        return parts.formatted(.list(type: .and, width: .narrow).locale(locale))
     }
 }
 
@@ -164,7 +166,7 @@ struct ExerciseFilterBar: View {
             }
         }
         .buttonStyle(.bordered)
-        .tint(selection.wrappedValue == nil ? .secondary : .accentColor)
+        .tint(selection.wrappedValue == nil ? Color.secondaryText : Color.accent)
         .controlSize(.small)
         .fixedSize()
     }
