@@ -46,6 +46,13 @@ nonisolated struct ExerciseQuery: Equatable, Sendable {
         !searchText.trimmingCharacters(in: .whitespaces).isEmpty
             || equipment != nil || type != nil || muscle != nil
     }
+
+    /// A tap on the body map (FR-EX-2); nil clears the muscle. The map lists weight
+    /// exercises, so a Cardio filter is dropped: together they would match nothing (FR-EX-7).
+    mutating func selectOnBodyMap(_ newMuscle: MuscleRegion?) {
+        muscle = newMuscle
+        if newMuscle != nil, type == .cardio { type = nil }
+    }
 }
 
 /// One list as screens show it: the Recent group, then every match.
@@ -74,8 +81,11 @@ nonisolated enum ExerciseLibrary {
         return true
     }
 
-    /// Filters and sorts by name. `recentIDs` (newest first) builds the Recent group,
+    /// Filters and sorts by name; with a muscle filter, exercises where it is a
+    /// primary muscle come first (FR-EX-2). `recentIDs` (newest first) builds the Recent group,
     /// which follows the same filters so it never shows an exercise the list hides.
+    /// With a muscle filter it only holds primary matches: Recent is at the top
+    /// (FR-EX-8), so a secondary one there would come before the primary ones.
     static func content(
         _ exercises: [ExerciseSummary],
         query: ExerciseQuery,
@@ -83,9 +93,15 @@ nonisolated enum ExerciseLibrary {
     ) -> ExerciseListContent {
         let matching = exercises.filter { matches($0, query) }
         let byID = Dictionary(matching.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let recent = recentIDs.compactMap { byID[$0] }.prefix(recentLimit)
-        let all = matching.sorted {
+        let recent = recentIDs.compactMap { byID[$0] }
+            .filter { exercise in query.muscle.map(exercise.primaryMuscles.contains) ?? true }
+            .prefix(recentLimit)
+        var all = matching.sorted {
             $0.name.localizedStandardCompare($1.name) == .orderedAscending
+        }
+        if let muscle = query.muscle {
+            all = all.filter { $0.primaryMuscles.contains(muscle) }
+                + all.filter { !$0.primaryMuscles.contains(muscle) }
         }
         return ExerciseListContent(recent: Array(recent), all: all)
     }

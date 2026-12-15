@@ -193,6 +193,19 @@ struct ContrastTests {
         }
     }
 
+    /// Body map graphics need 3:1: muscles on the body, the selected muscle on the
+    /// body, and the ring around it on the other muscles.
+    @Test func bodyMapColoursMeetAA() throws {
+        for (appearance, ring) in [(NSAppearance.Name.aqua, 0.0), (.darkAqua, 1.0)] {
+            let outline = try Self.luminance(named: "BodyMapOutline", appearance)
+            let region = try Self.luminance(named: "BodyMapRegion", appearance)
+            let accent = try Self.luminance(named: "AccentColor", appearance)
+            #expect(Self.ratio(region, outline) >= 3)
+            #expect(Self.ratio(accent, outline) >= 3)
+            #expect(Self.ratio(ring, region) >= 3)
+        }
+    }
+
     // WCAG 2.x relative luminance and contrast ratio.
     static func ratio(_ a: Double, _ b: Double) -> Double {
         (max(a, b) + 0.05) / (min(a, b) + 0.05)

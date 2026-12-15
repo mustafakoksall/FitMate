@@ -8,46 +8,136 @@ import SwiftUI
 struct ExerciseList<Row: View>: View {
     /// Shows the "Show hidden" switch, so hidden exercises can be found and unhidden.
     var allowsShowingHidden = false
+    /// Shows the body map: above the list on iPhone, beside it where there is width.
+    var showsBodyMap = false
     @ViewBuilder var row: (ExerciseSummary) -> Row
 
     @Environment(ExerciseStore.self) private var store
+    @Environment(\.locale) private var locale
+    #if os(iOS)
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    #endif
     @State private var query = ExerciseQuery()
+    @State private var mapOptions = BodyMapOptions()
+
+    /// Switches plus a figure of 440 pt: the size at which thin regions have
+    /// room for a fingertip (NFR-5).
+    private static var mapHeight: CGFloat { 484 }
+
+    /// Mac windows and an iPhone on its side are too low to stack map and list.
+    private var isSideBySide: Bool {
+        #if os(iOS)
+        verticalSizeClass == .compact
+        #else
+        true
+        #endif
+    }
+
+    /// Above the list, the map steps aside while searching, so matches stay in view.
+    private var showsMapInList: Bool {
+        showsBodyMap && !isSideBySide && query.searchText.isEmpty
+    }
 
     var body: some View {
+        HStack(spacing: 0) {
+            if showsBodyMap && isSideBySide {
+                sideMap
+                    .frame(maxWidth: 340)
+                Divider()
+            }
+            list
+        }
+        .searchable(text: $query.searchText, prompt: Text("Search exercises"))
+        .onAppear { store.reload() }
+    }
+
+    private var bodyMap: some View {
+        BodyMapView(
+            selection: Binding(get: { query.muscle }, set: { query.selectOnBodyMap($0) }),
+            options: $mapOptions
+        )
+    }
+
+    /// The map beside the list. A Mac window fits the whole figure; an iPhone on
+    /// its side is too low, so there it stays big enough to tap and scrolls.
+    private var sideMap: some View {
+        #if os(iOS)
+        ScrollView {
+            bodyMap
+                .frame(height: Self.mapHeight)
+                .padding()
+        }
+        .background(Color(.systemGroupedBackground))
+        #else
+        bodyMap
+            .padding()
+        #endif
+    }
+
+    private var list: some View {
         let content = store.content(for: query)
-        List {
-            if content.recent.isEmpty {
-                ForEach(content.all) { exercise in
-                    row(exercise)
+        return List {
+            if showsMapInList {
+                Section {
+                    bodyMap
+                        .frame(height: Self.mapHeight)
+                        .frame(maxWidth: .infinity)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparator(.hidden)
                 }
-            } else {
+                #if os(iOS)
+                // Leaves more room for the first exercises under the figure.
+                .listSectionSpacing(0)
+                #endif
+            }
+            if !content.recent.isEmpty {
                 Section(titled: "Recent") {
-                    ForEach(content.recent) { exercise in
-                        row(exercise)
-                    }
+                    rows(content.recent)
                 }
-                Section(titled: "All exercises") {
-                    ForEach(content.all) { exercise in
-                        row(exercise)
-                    }
+            }
+            if let muscle = query.muscle {
+                // FR-EX-2: primary muscles first.
+                let name = String(localized: muscle.label, in: locale)
+                let primary = content.all.filter { $0.primaryMuscles.contains(muscle) }
+                let secondary = content.all.filter { !$0.primaryMuscles.contains(muscle) }
+                if !primary.isEmpty {
+                    Section(titled: "Primary: \(name)") { rows(primary) }
                 }
+                if !secondary.isEmpty {
+                    Section(titled: "Secondary: \(name)") { rows(secondary) }
+                }
+            } else if content.recent.isEmpty && !showsMapInList {
+                rows(content.all)
+            } else if !content.all.isEmpty {
+                Section(titled: "All exercises") { rows(content.all) }
+            }
+            if content.all.isEmpty && showsMapInList {
+                noExercises
+                    .listRowBackground(Color.clear)
             }
         }
         .overlay {
-            if content.all.isEmpty {
+            if content.all.isEmpty && !showsMapInList {
                 if query.searchText.isEmpty {
-                    ContentUnavailableView("No exercises", systemImage: "dumbbell",
-                                           description: Text("No exercise matches these filters.").foregroundStyle(.secondaryText))
+                    noExercises
                 } else {
                     ContentUnavailableView.search(text: query.searchText)
                 }
             }
         }
-        .searchable(text: $query.searchText, prompt: Text("Search exercises"))
         .safeAreaBar(edge: .top) {
             ExerciseFilterBar(query: $query, allowsShowingHidden: allowsShowingHidden)
         }
-        .onAppear { store.reload() }
+    }
+
+    private func rows(_ exercises: [ExerciseSummary]) -> some View {
+        ForEach(exercises) { row($0) }
+    }
+
+    private var noExercises: some View {
+        ContentUnavailableView("No exercises", systemImage: "dumbbell",
+                               description: Text("No exercise matches these filters.").foregroundStyle(.secondaryText))
     }
 }
 

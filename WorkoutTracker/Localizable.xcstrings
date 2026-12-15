@@ -775,6 +775,22 @@
         }
       }
     },
+    "Back": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka"
+          }
+        }
+      }
+    },
     "Back Extension": {
       "comment": "Built-in exercise name (Resources/exercises.json)",
       "extractionState": "manual",
@@ -1341,6 +1357,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vücut yağı için %@ gerekli. Bunları bir ölçüme ekleyin."
+          }
+        }
+      }
+    },
+    "Body map": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body map"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut haritası"
           }
         }
       }
@@ -3161,6 +3193,22 @@
         }
       }
     },
+    "Figure": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Figure"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Figür"
+          }
+        }
+      }
+    },
     "Fill and show sample data": {
       "localizations": {
         "en": {
@@ -3333,6 +3381,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Serbest ağırlık"
+          }
+        }
+      }
+    },
+    "Front": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Front"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ön"
           }
         }
       }
@@ -5003,6 +5067,22 @@
         }
       }
     },
+    "Primary: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primary: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ana kas: %@"
+          }
+        }
+      }
+    },
     "Profile": {
       "localizations": {
         "en": {
@@ -5581,6 +5661,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yardımcı kaslar"
+          }
+        }
+      }
+    },
+    "Secondary: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secondary: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı kas: %@"
           }
         }
       }
@@ -6493,6 +6589,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Değer"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
           }
         }
       }

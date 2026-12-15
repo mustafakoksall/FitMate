@@ -89,6 +89,15 @@ extension Sex {
     }
 }
 
+extension BodyView {
+    var label: LocalizedStringResource {
+        switch self {
+        case .front: "Front"
+        case .back: "Back"
+        }
+    }
+}
+
 extension AppLanguage {
     /// Each language is named in itself, so it can be found whichever one is on.
     var nativeName: String {
