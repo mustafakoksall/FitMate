@@ -7,7 +7,8 @@ struct SessionRoute: Hashable, Identifiable {
 
 /// The Workout tab. While a session runs it shows that session straight away,
 /// also after the app was quit and opened again (FR-WL-10). Otherwise it offers
-/// to start one and lists past sessions.
+/// to start one and lists past sessions. The store is already up to date when
+/// this opens: every change to a workout goes through it.
 struct WorkoutHomeView: View {
     @Environment(WorkoutStore.self) private var store
     @State private var isLoggingPastSession = false
@@ -34,7 +35,6 @@ struct WorkoutHomeView: View {
         .onChange(of: store.runningSessionID) { _, runningID in
             if runningID != nil { isShowingRoutines = false }
         }
-        .onAppear { store.reload() }
         .alert("Something went wrong", isPresented: Binding(
             get: { store.message != nil }, set: { if !$0 { store.message = nil } }
         )) {

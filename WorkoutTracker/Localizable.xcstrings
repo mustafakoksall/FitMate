@@ -145,6 +145,50 @@
         }
       }
     },
+    "%@ · %lld reps": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@ · %2$lld rep"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$@ · %2$lld reps"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld tekrar"
+          }
+        }
+      }
+    },
+    "%@, rough estimate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, rough estimate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, kaba tahmin"
+          }
+        }
+      }
+    },
     "%lld exercises": {
       "localizations": {
         "en": {
@@ -245,6 +289,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "+%lld daha"
+          }
+        }
+      }
+    },
+    "1 month": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ay"
+          }
+        }
+      }
+    },
+    "1 year": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 year"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 yıl"
+          }
+        }
+      }
+    },
+    "3 months": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 months"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 ay"
           }
         }
       }
@@ -555,6 +647,22 @@
         }
       }
     },
+    "All time": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümü"
+          }
+        }
+      }
+    },
     "All values in this record are deleted. This cannot be undone.": {
       "localizations": {
         "en": {
@@ -567,6 +675,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu kayıttaki tüm değerler silinir. Bu işlem geri alınamaz."
+          }
+        }
+      }
+    },
+    "All-time max weight PR": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All-time max weight PR"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm zamanların en yüksek ağırlık rekoru"
           }
         }
       }
@@ -665,6 +789,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sırt Ekstansiyonu"
+          }
+        }
+      }
+    },
+    "Back to my data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to my data"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi verilerime dön"
           }
         }
       }
@@ -1075,6 +1215,38 @@
         }
       }
     },
+    "Best effective load per session": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best effective load per session"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman başına en iyi efektif yük"
+          }
+        }
+      }
+    },
+    "Best estimated 1RM per session": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best estimated 1RM per session"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antrenman başına en iyi tahmini 1RM"
+          }
+        }
+      }
+    },
     "Biceps": {
       "localizations": {
         "en": {
@@ -1173,6 +1345,22 @@
         }
       }
     },
+    "Body metric": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body metric"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut ölçüsü"
+          }
+        }
+      }
+    },
     "Body weight": {
       "localizations": {
         "en": {
@@ -1217,6 +1405,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vücut ağırlığı"
+          }
+        }
+      }
+    },
+    "Bodyweight exercises need your body weight. Record it in Body, dated on or before the workouts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bodyweight exercises need your body weight. Record it in Body, dated on or before the workouts."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vücut ağırlığı egzersizleri için vücut ağırlığın gerekli. Vücut bölümünde, antrenmanlarla aynı veya daha önceki bir tarihle kaydet."
           }
         }
       }
@@ -1729,6 +1933,22 @@
         }
       }
     },
+    "Choose exercise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersiz seç"
+          }
+        }
+      }
+    },
     "Choose the cardio activity.": {
       "localizations": {
         "en": {
@@ -1773,22 +1993,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temizle"
-          }
-        }
-      }
-    },
-    "Coming soon.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coming soon."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yakında."
           }
         }
       }
@@ -1855,6 +2059,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Koyu"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarih"
           }
         }
       }
@@ -2797,6 +3017,22 @@
         }
       }
     },
+    "Exercise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egzersiz"
+          }
+        }
+      }
+    },
     "Exercise not found": {
       "localizations": {
         "en": {
@@ -2925,6 +3161,22 @@
         }
       }
     },
+    "Fill and show sample data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill and show sample data"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek verileri doldur ve göster"
+          }
+        }
+      }
+    },
     "Fill in at least one value.": {
       "localizations": {
         "en": {
@@ -2953,6 +3205,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yalnızca ölçtüklerinizi girin. Her kayıt kendi tarih ve saatini saklar."
+          }
+        }
+      }
+    },
+    "Filling the sample database…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filling the sample database…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek veritabanı dolduruluyor…"
+          }
+        }
+      }
+    },
+    "Fills a separate test database with 5 years of made-up workouts and measurements. Your own data is not changed, and comes back when you return to it or reopen the app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fills a separate test database with 5 years of made-up workouts and measurements. Your own data is not changed, and comes back when you return to it or reopen the app."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrı bir test veritabanını 5 yıllık uydurma antrenman ve ölçümle doldurur. Kendi verilerin değişmez; onlara döndüğünde veya uygulamayı yeniden açtığında geri gelir."
           }
         }
       }
@@ -3377,6 +3661,22 @@
         }
       }
     },
+    "In %@. Faster is higher.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@. Faster is higher."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birim: %@. Daha hızlı olan daha yukarıdadır."
+          }
+        }
+      }
+    },
     "Inches": {
       "localizations": {
         "en": {
@@ -3713,6 +4013,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geçmiş antrenman ekle"
+          }
+        }
+      }
+    },
+    "Log sets of a weight exercise to see its progress here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log sets of a weight exercise to see its progress here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelişimini burada görmek için bir ağırlık egzersizinin setlerini kaydet."
+          }
+        }
+      }
+    },
+    "Log this activity in a workout to see its distance and pace here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log this activity in a workout to see its distance and pace here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesafesini ve temposunu burada görmek için bu aktiviteyi bir antrenmana ekle."
           }
         }
       }
@@ -4271,6 +4603,22 @@
         }
       }
     },
+    "No data in this period.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data in this period."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dönemde veri yok."
+          }
+        }
+      }
+    },
     "No exercise matches these filters.": {
       "localizations": {
         "en": {
@@ -4463,6 +4811,38 @@
         }
       }
     },
+    "PR": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PR"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekor"
+          }
+        }
+      }
+    },
+    "PR %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PR %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekor %@"
+          }
+        }
+      }
+    },
     "Pace": {
       "localizations": {
         "en": {
@@ -4523,6 +4903,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu rutinden başlatılan geçmiş antrenmanlar değişmez."
+          }
+        }
+      }
+    },
+    "Period": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dönem"
           }
         }
       }
@@ -4703,6 +5099,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son kullanılanlar"
+          }
+        }
+      }
+    },
+    "Record this in Body to see it here.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record this in Body to see it here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada görmek için bunu Vücut bölümünde kaydet."
           }
         }
       }
@@ -4979,6 +5391,22 @@
         }
       }
     },
+    "Rough estimate, from a set of 13 to 20 reps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rough estimate, from a set of 13 to 20 reps"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaba tahmin, 13-20 tekrarlık bir setten"
+          }
+        }
+      }
+    },
     "Routine deleted": {
       "localizations": {
         "en": {
@@ -5057,6 +5485,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rus Dönüşü"
+          }
+        }
+      }
+    },
+    "Sample data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sample data"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek veriler"
           }
         }
       }
@@ -5413,6 +5857,22 @@
         }
       }
     },
+    "Statistics for": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics for"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistik konusu"
+          }
+        }
+      }
+    },
     "Stats": {
       "localizations": {
         "en": {
@@ -5445,6 +5905,22 @@
         }
       }
     },
+    "Strength": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strength"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuvvet"
+          }
+        }
+      }
+    },
     "Swimming": {
       "localizations": {
         "en": {
@@ -5457,6 +5933,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yüzme"
+          }
+        }
+      }
+    },
+    "Testing (debug builds only)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testing (debug builds only)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test (yalnızca debug sürümlerinde)"
           }
         }
       }
@@ -5601,6 +6093,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dosya kaydedilemedi."
+          }
+        }
+      }
+    },
+    "The sample database could not be filled.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sample database could not be filled."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örnek veritabanı doldurulamadı."
           }
         }
       }
@@ -6129,6 +6637,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antrenman açık mı kaldı?"
+          }
+        }
+      }
+    },
+    "Workouts dated before your first recorded body weight are left out.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workouts dated before your first recorded body weight are left out."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk kaydedilen vücut ağırlığından önceki antrenmanlar dahil edilmez."
           }
         }
       }

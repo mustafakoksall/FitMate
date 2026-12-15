@@ -41,6 +41,32 @@ final class WorkoutStore {
         }
     }
 
+    /// A routine edit never changes past workouts, so only the routines are read again.
+    private func refreshRoutines() {
+        do {
+            routines = try routineRepository.summaries()
+        } catch {
+            assertionFailure("Loading routines failed: \(error)")
+        }
+    }
+
+    /// Brings one session's line up to date after an edit, without reading every
+    /// other session again: this runs after each logged set (NFR-4).
+    private func refresh(sessionID: UUID) {
+        do {
+            runningSessionID = try sessions.runningSessionID()
+            routines = try routineRepository.summaries()
+            var lines = finished.filter { $0.id != sessionID }
+            if let line = try sessions.summary(id: sessionID), line.endedAt != nil {
+                let index = lines.firstIndex { $0.startedAt < line.startedAt } ?? lines.endIndex
+                lines.insert(line, at: index)
+            }
+            if lines != finished { finished = lines }
+        } catch {
+            assertionFailure("Loading a workout failed: \(error)")
+        }
+    }
+
     /// FR-WL-1: a free session, with nothing pre-filled.
     func startSession() {
         perform { _ = try sessions.startSession(at: .now) }
@@ -97,7 +123,7 @@ final class WorkoutStore {
         RoutineEditor(
             routineID: routineID,
             routines: routineRepository,
-            didChange: { [weak self] in self?.reload() }
+            didChange: { [weak self] in self?.refreshRoutines() }
         )
     }
 
@@ -110,7 +136,7 @@ final class WorkoutStore {
             sessions: sessions,
             measurements: measurements,
             routines: routineRepository,
-            didChange: { [weak self] in self?.reload() }
+            didChange: { [weak self] in self?.refresh(sessionID: sessionID) }
         )
     }
 

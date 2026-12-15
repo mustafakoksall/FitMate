@@ -9,6 +9,9 @@ struct SettingsView: View {
             GeneralSection()
             ProfileSection()
             BackupSection()
+            #if DEBUG
+            SampleDataSection()
+            #endif
         }
         .formStyle(.grouped)
         .navigationTitle("Settings")

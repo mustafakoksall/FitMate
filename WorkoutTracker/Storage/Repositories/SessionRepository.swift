@@ -31,6 +31,8 @@ protocol SessionRepository {
     func runningSessionID() throws -> UUID?
     /// Finished sessions, newest first.
     func finishedSummaries() throws -> [SessionSummary]
+    /// One session's line, running or finished; nil if it was deleted.
+    func summary(id: UUID) throws -> SessionSummary?
     /// Starts a free session (FR-WL-1). Throws if one is already running.
     func startSession(at date: Date) throws -> UUID
     /// Starts a session with a copy of the routine's exercises (FR-WL-1, FR-RT-3).
@@ -59,6 +61,10 @@ protocol SessionRepository {
     func lastSessionSets(exerciseID: UUID, before date: Date) throws -> [SetValues]
     /// Every set ever logged for this exercise, for PR checks (FR-WL-8).
     func setRecords(exerciseID: UUID) throws -> [SetRecord]
+    /// The same sets grouped by session, for the Stats charts (FR-ST-1, FR-ST-2).
+    func exerciseSessions(exerciseID: UUID) throws -> [ExerciseSession]
+    /// Every entry logged for a cardio activity, whichever exercise it was (FR-ST-3).
+    func cardioRecords(activity: CardioActivity) throws -> [CardioRecord]
     /// Finished sessions that started inside `interval`, oldest first, with
     /// whether they hold weight and cardio entries (FR-CL-2, FR-CL-3).
     func calendarItems(in interval: DateInterval) throws -> [CalendarSessionItem]
@@ -165,20 +171,36 @@ final class SwiftDataSessionRepository: SessionRepository {
     }
 
     func finishedSummaries() throws -> [SessionSummary] {
-        let descriptor = FetchDescriptor<Session>(
+        var descriptor = FetchDescriptor<Session>(
             predicate: #Predicate { $0.endedAt != nil },
             sortBy: [SortDescriptor(\.startedAt, order: .reverse)]
         )
-        return try context.fetch(descriptor).map { session in
-            let entries = session.entries ?? []
-            return SessionSummary(
-                id: session.id,
-                startedAt: session.startedAt,
-                endedAt: session.endedAt,
-                entryCount: entries.count,
-                setCount: entries.reduce(0) { $0 + ($1.sets?.count ?? 0) }
-            )
+        descriptor.relationshipKeyPathsForPrefetching = [\.entries]
+        let sessions = try context.fetch(descriptor)
+        // Counting through `entry.sets` would run one query per entry; with years
+        // of data, reading every set once is faster (NFR-4).
+        var setCounts: [PersistentIdentifier: Int] = [:]
+        for set in try context.fetch(FetchDescriptor<WorkoutSet>()) {
+            if let entryID = set.entry?.persistentModelID { setCounts[entryID, default: 0] += 1 }
         }
+        return sessions.map { session in
+            Self.summary(of: session) { setCounts[$0.persistentModelID, default: 0] }
+        }
+    }
+
+    func summary(id: UUID) throws -> SessionSummary? {
+        try fetch(id: id).map { session in Self.summary(of: session) { $0.sets?.count ?? 0 } }
+    }
+
+    private static func summary(of session: Session, setCount: (ExerciseEntry) -> Int) -> SessionSummary {
+        let entries = session.entries ?? []
+        return SessionSummary(
+            id: session.id,
+            startedAt: session.startedAt,
+            endedAt: session.endedAt,
+            entryCount: entries.count,
+            setCount: entries.reduce(0) { $0 + setCount($1) }
+        )
     }
 
     func startSession(at date: Date) throws -> UUID {
@@ -296,27 +318,73 @@ final class SwiftDataSessionRepository: SessionRepository {
     }
 
     func lastSessionSets(exerciseID: UUID, before date: Date) throws -> [SetValues] {
-        let exercise = try find(Exercise.self, id: exerciseID)
-        let latest = (exercise.entries ?? [])
-            .filter { entry in
-                guard let start = entry.session?.startedAt else { return false }
-                return start < date && !(entry.sets ?? []).isEmpty
+        // Newest first, a few at a time: usually the first entry already has sets.
+        var descriptor = FetchDescriptor<ExerciseEntry>(
+            predicate: #Predicate { entry in
+                entry.exercise?.id == exerciseID && (entry.session?.startedAt ?? date) < date
+            },
+            sortBy: [SortDescriptor(\.session?.startedAt, order: .reverse)]
+        )
+        let batch = 5
+        descriptor.fetchLimit = batch
+        while true {
+            let entries = try context.fetch(descriptor)
+            if let latest = entries.first(where: { !($0.sets ?? []).isEmpty }) {
+                return latest.orderedSets.map { SetValues(reps: $0.reps, weightKg: $0.weightKg) }
             }
-            .max { ($0.session?.startedAt ?? .distantPast) < ($1.session?.startedAt ?? .distantPast) }
-        return latest?.orderedSets.map { SetValues(reps: $0.reps, weightKg: $0.weightKg) } ?? []
+            guard entries.count == batch else { return [] }
+            descriptor.fetchOffset = (descriptor.fetchOffset ?? 0) + batch
+        }
     }
 
     func setRecords(exerciseID: UUID) throws -> [SetRecord] {
-        let exercise = try find(Exercise.self, id: exerciseID)
-        return (exercise.entries ?? []).flatMap { entry -> [SetRecord] in
-            guard let start = entry.session?.startedAt else { return [] }
-            return (entry.sets ?? []).map { set in
+        try exerciseSessions(exerciseID: exerciseID).flatMap(\.sets)
+    }
+
+    func exerciseSessions(exerciseID: UUID) throws -> [ExerciseSession] {
+        var entryDescriptor = FetchDescriptor<ExerciseEntry>(predicate: #Predicate { $0.exercise?.id == exerciseID })
+        entryDescriptor.relationshipKeyPathsForPrefetching = [\.session]
+        let entries = try context.fetch(entryDescriptor)
+
+        // All their sets in one query: reading `entry.sets` for each entry runs
+        // one query per entry, which is slow with years of data (NFR-4).
+        let entryIDs = entries.map(\.persistentModelID)
+        let setDescriptor = FetchDescriptor<WorkoutSet>(
+            predicate: #Predicate { set in set.entry.flatMap { entryIDs.contains($0.persistentModelID) } == true }
+        )
+        let setsByEntry = Dictionary(grouping: try context.fetch(setDescriptor)) { $0.entry?.persistentModelID }
+
+        // An exercise can be in a session twice; both entries belong to one point.
+        var sessions: [UUID: ExerciseSession] = [:]
+        for entry in entries {
+            guard let session = entry.session, let sets = setsByEntry[entry.persistentModelID] else { continue }
+            let records = sets.map { set in
                 SetRecord(
                     id: set.id,
-                    sessionStart: start,
+                    sessionStart: session.startedAt,
                     position: entry.sortIndex * (SessionLimits.maxSets + 1) + set.sortIndex,
                     reps: set.reps,
                     weightKg: set.weightKg
+                )
+            }
+            sessions[session.id, default: ExerciseSession(id: session.id, startedAt: session.startedAt, sets: [])]
+                .sets += records
+        }
+        return sessions.values.sorted { $0.startedAt < $1.startedAt }
+    }
+
+    func cardioRecords(activity: CardioActivity) throws -> [CardioRecord] {
+        let raw: String? = activity.rawValue
+        let exercises = try context.fetch(FetchDescriptor<Exercise>(predicate: #Predicate { $0.cardioActivityRaw == raw }))
+        // A custom exercise such as "Trail run" also counts as running.
+        return try exercises.map(\.id).flatMap { exerciseID in
+            var descriptor = FetchDescriptor<ExerciseEntry>(predicate: #Predicate { $0.exercise?.id == exerciseID })
+            descriptor.relationshipKeyPathsForPrefetching = [\.session]
+            return try context.fetch(descriptor).compactMap { entry -> CardioRecord? in
+                guard let start = entry.session?.startedAt else { return nil }
+                return CardioRecord(
+                    id: entry.id, sessionStart: start, position: entry.sortIndex,
+                    distanceKm: entry.distanceKm, paceSecondsPerKm: entry.paceSecondsPerKm
                 )
             }
         }

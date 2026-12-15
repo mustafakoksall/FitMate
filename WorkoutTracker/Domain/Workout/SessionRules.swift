@@ -254,16 +254,9 @@ extension PersonalRecord {
         exerciseType: ExerciseType,
         bodyWeights: [BodyWeightSample]
     ) -> Set<UUID> {
-        let logged: [LoggedSet] = records.compactMap { record in
-            let bodyWeight = exerciseType == .bodyweight
-                ? EffectiveLoad.bodyWeight(at: record.sessionStart, from: bodyWeights)
-                : nil
-            guard let load = EffectiveLoad.load(
-                exerciseType: exerciseType, loggedWeightKg: record.weightKg, bodyWeightKg: bodyWeight
-            ) else { return nil }
-            return LoggedSet(id: record.id, sessionStart: record.sessionStart,
-                             position: record.position, reps: record.reps, loadKg: load)
-        }
+        let logged = EffectiveLoad.loggedSets(
+            records, exerciseType: exerciseType, bodyWeights: BodyWeightHistory(bodyWeights)
+        )
         var best: Double?
         var result = Set<UUID>()
         for set in logged.sorted(by: { $0.isEarlier(than: $1) }) where best.map({ set.loadKg > $0 }) ?? true {

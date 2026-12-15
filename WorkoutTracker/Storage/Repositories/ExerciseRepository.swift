@@ -106,8 +106,7 @@ final class SwiftDataExerciseRepository: ExerciseRepository {
     // MARK: Value-based API
 
     func summaries(includeHidden: Bool) throws -> [ExerciseSummary] {
-        let usedIDs = Set(try context.fetch(FetchDescriptor<ExerciseEntry>()).compactMap { $0.exercise?.id })
-        return try all(includeHidden: includeHidden).map { exercise in
+        try all(includeHidden: includeHidden).map { exercise in
             let links = exercise.muscles ?? []
             func regions(_ role: MuscleRole) -> [MuscleRegion] {
                 links.filter { $0.role == role }.compactMap { $0.muscle?.region }
@@ -123,17 +122,38 @@ final class SwiftDataExerciseRepository: ExerciseRepository {
                 secondaryMuscles: regions(.secondary),
                 isBuiltIn: exercise.isBuiltIn,
                 isHidden: exercise.isHidden,
-                isUsed: usedIDs.contains(exercise.id)
+                isUsed: try isLogged(exerciseID: exercise.id)
             )
         }
     }
 
     func recentExerciseIDs(limit: Int) throws -> [UUID] {
-        let logs = try context.fetch(FetchDescriptor<ExerciseEntry>()).compactMap { entry -> (exerciseID: UUID, date: Date)? in
-            guard let exerciseID = entry.exercise?.id, let date = entry.session?.startedAt else { return nil }
-            return (exerciseID, date)
+        // Newest entries first, a batch at a time: the last few sessions nearly
+        // always hold enough exercises, so years of older entries are not read (NFR-4).
+        var descriptor = FetchDescriptor<ExerciseEntry>(
+            predicate: #Predicate { $0.session != nil && $0.exercise != nil },
+            sortBy: [SortDescriptor(\.session?.startedAt, order: .reverse)]
+        )
+        descriptor.relationshipKeyPathsForPrefetching = [\.exercise, \.session]
+        var batch = 100
+        while true {
+            descriptor.fetchLimit = batch
+            let entries = try context.fetch(descriptor)
+            let logs = entries.compactMap { entry -> (exerciseID: UUID, date: Date)? in
+                guard let exerciseID = entry.exercise?.id, let date = entry.session?.startedAt else { return nil }
+                return (exerciseID, date)
+            }
+            let recent = ExerciseLibrary.recentExerciseIDs(from: logs, limit: limit)
+            if recent.count == limit || entries.count < batch { return recent }
+            batch *= 4
         }
-        return ExerciseLibrary.recentExerciseIDs(from: logs, limit: limit)
+    }
+
+    /// Whether any session holds this exercise, without reading its entries.
+    private func isLogged(exerciseID: UUID) throws -> Bool {
+        var descriptor = FetchDescriptor<ExerciseEntry>(predicate: #Predicate { $0.exercise?.id == exerciseID })
+        descriptor.fetchLimit = 1
+        return try context.fetchCount(descriptor) > 0
     }
 
     @discardableResult

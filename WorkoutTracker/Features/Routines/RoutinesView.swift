@@ -74,7 +74,6 @@ struct RoutinesView: View {
         } message: { _ in
             Text("Past workouts started from it are not changed.")
         }
-        .onAppear { store.reload() }
     }
 
     private var list: some View {

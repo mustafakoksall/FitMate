@@ -75,7 +75,7 @@ private struct StackID: Hashable {
 }
 #endif
 
-/// The screen for one section. Stats is a placeholder for now.
+/// The screen for one section.
 struct SectionView: View {
     var section: AppSection
 
@@ -89,23 +89,9 @@ struct SectionView: View {
             BodySectionView()
         case .calendar:
             CalendarView()
-        default:
-            PlaceholderView(section: section)
+        case .stats:
+            StatsView()
         }
-    }
-}
-
-struct PlaceholderView: View {
-    var section: AppSection
-
-    var body: some View {
-        ContentUnavailableView {
-            Label { Text(section.title) } icon: { Image(systemName: section.systemImage) }
-        } description: {
-            Text("Coming soon.")
-                .foregroundStyle(.secondaryText)
-        }
-        .navigationTitle(Text(section.title))
     }
 }
 
@@ -117,6 +103,7 @@ struct PlaceholderView: View {
         .environment(ProfileStore.preview)
         .environment(BodyStore.preview)
         .environment(CalendarStore.preview)
+        .environment(StatsStore.preview)
         .appliesAppSettings()
         .environment(AppSettings.preview)
 }
