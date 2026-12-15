@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body map preview</title>
+<!-- Development page only, not part of the app. It loads the SVG files in
+     WorkoutTracker/Resources/BodyMap/, so reload after editing them. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 24px; font: 14px/1.5 -apple-system, system-ui, sans-serif;
+         background: light-dark(#fff, #1c1c1e); color: light-dark(#1c1c1e, #f2f2f7); }
+  h1 { font-size: 20px; margin: 0; }
+  p { margin: 4px 0 20px; }
+  main { display: grid; grid-template-columns: repeat(4, minmax(170px, 1fr)); gap: 20px; overflow-x: auto; }
+  figure { margin: 0; }
+  figcaption { font-weight: 600; text-align: center; margin-bottom: 8px; }
+  object { display: block; width: 100%; aspect-ratio: 240 / 520; color-scheme: light; }
+  ul { list-style: none; margin: 12px 0 0; padding: 0; }
+  li { display: flex; align-items: center; gap: 8px; }
+  i { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+  code { margin-left: auto; opacity: .65; font-size: 12px; }
+</style>
+</head>
+<body>
+  <h1>Body map preview</h1>
+  <p>Muscle regions from decision D-3. Hover over a region to see its name; the grey text is its path id.</p>
+  <main>
+    <figure>
+      <figcaption>Male, front</figcaption>
+      <object type="image/svg+xml" data="../WorkoutTracker/Resources/BodyMap/male-front.svg" aria-label="Male body, front view">male-front.svg could not be loaded.</object>
+      <ul>
+        <li><i style="background:#E4572E"></i>Chest <code>chest</code></li>
+        <li><i style="background:#F2A541"></i>Front delts <code>frontDelts</code></li>
+        <li><i style="background:#2E86AB"></i>Biceps <code>biceps</code></li>
+        <li><i style="background:#7BC950"></i>Forearms <code>forearms</code></li>
+        <li><i style="background:#F4D35E"></i>Abs <code>abs</code></li>
+        <li><i style="background:#9B5DE5"></i>Obliques <code>obliques</code></li>
+        <li><i style="background:#1B998B"></i>Quads <code>quads</code></li>
+        <li><i style="background:#EF6F9F"></i>Adductors <code>adductors</code></li>
+        <li><i style="background:#5C6BC0"></i>Calves <code>calves</code></li>
+      </ul>
+    </figure>
+    <figure>
+      <figcaption>Male, back</figcaption>
+      <object type="image/svg+xml" data="../WorkoutTracker/Resources/BodyMap/male-back.svg" aria-label="Male body, back view">male-back.svg could not be loaded.</object>
+      <ul>
+        <li><i style="background:#D7263D"></i>Traps <code>traps</code></li>
+        <li><i style="background:#FF9F6B"></i>Rear delts <code>rearDelts</code></li>
+        <li><i style="background:#3FA7D6"></i>Triceps <code>triceps</code></li>
+        <li><i style="background:#2A9D5C"></i>Lats <code>lats</code></li>
+        <li><i style="background:#C77DFF"></i>Mid back <code>midBack</code></li>
+        <li><i style="background:#E0B000"></i>Lower back <code>lowerBack</code></li>
+        <li><i style="background:#B5526E"></i>Glutes <code>glutes</code></li>
+        <li><i style="background:#00A6A6"></i>Hamstrings <code>hamstrings</code></li>
+        <li><i style="background:#5C6BC0"></i>Calves <code>calves</code></li>
+      </ul>
+    </figure>
+    <figure>
+      <figcaption>Female, front</figcaption>
+      <object type="image/svg+xml" data="../WorkoutTracker/Resources/BodyMap/female-front.svg" aria-label="Female body, front view">female-front.svg could not be loaded.</object>
+      <ul>
+        <li><i style="background:#E4572E"></i>Chest <code>chest</code></li>
+        <li><i style="background:#F2A541"></i>Front delts <code>frontDelts</code></li>
+        <li><i style="background:#2E86AB"></i>Biceps <code>biceps</code></li>
+        <li><i style="background:#7BC950"></i>Forearms <code>forearms</code></li>
+        <li><i style="background:#F4D35E"></i>Abs <code>abs</code></li>
+        <li><i style="background:#9B5DE5"></i>Obliques <code>obliques</code></li>
+        <li><i style="background:#1B998B"></i>Quads <code>quads</code></li>
+        <li><i style="background:#EF6F9F"></i>Adductors <code>adductors</code></li>
+        <li><i style="background:#5C6BC0"></i>Calves <code>calves</code></li>
+      </ul>
+    </figure>
+    <figure>
+      <figcaption>Female, back</figcaption>
+      <object type="image/svg+xml" data="../WorkoutTracker/Resources/BodyMap/female-back.svg" aria-label="Female body, back view">female-back.svg could not be loaded.</object>
+      <ul>
+        <li><i style="background:#D7263D"></i>Traps <code>traps</code></li>
+        <li><i style="background:#FF9F6B"></i>Rear delts <code>rearDelts</code></li>
+        <li><i style="background:#3FA7D6"></i>Triceps <code>triceps</code></li>
+        <li><i style="background:#2A9D5C"></i>Lats <code>lats</code></li>
+        <li><i style="background:#C77DFF"></i>Mid back <code>midBack</code></li>
+        <li><i style="background:#E0B000"></i>Lower back <code>lowerBack</code></li>
+        <li><i style="background:#B5526E"></i>Glutes <code>glutes</code></li>
+        <li><i style="background:#00A6A6"></i>Hamstrings <code>hamstrings</code></li>
+        <li><i style="background:#5C6BC0"></i>Calves <code>calves</code></li>
+      </ul>
+    </figure>
+  </main>
+</body>
+</html>
